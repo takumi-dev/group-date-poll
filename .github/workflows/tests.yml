@@ -1,0 +1,45 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Flutter ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['3.24.5', 'stable']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        if: matrix.version == 'stable'
+        with:
+          channel: stable
+      - uses: subosito/flutter-action@v2
+        if: matrix.version != 'stable'
+        with:
+          channel: stable
+          flutter-version: ${{ matrix.version }}
+      - run: flutter pub get
+      - run: dart analyze --fatal-infos
+      - run: flutter test --no-pub
+      - run: dart tool/build_demo.dart
+      - run: flutter build web --release
+        working-directory: example
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Test the offline demo in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/demo-test" --ignore-scripts --no-save playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/demo-test/node_modules" node tool/verify-demo.cjs
+      - name: Save the demo screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-${{ strategy.job-index }}
+          path: '*-demo.png'
+          retention-days: 7

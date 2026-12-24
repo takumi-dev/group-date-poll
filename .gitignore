@@ -1,0 +1,9 @@
+**/.dart_tool/
+**/build/
+**/.flutter-plugins*
+**/.packages
+**/coverage/
+**/pubspec.lock
+.idea/
+.DS_Store
+*-demo.png

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Date Poll · Plan a team dinner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#163c34;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:990px;margin:auto;padding:32px 24px}nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:19px;font-weight:750;letter-spacing:-.6px;display:flex;align-items:center;gap:9px}.mark{background:#136550;color:#ddff9e;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;font-size:24px}
+button,input{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;font-size:14px;font-weight:600}
+#reset{border-radius:24px;background:#fff;border:1px solid #d8e5db;padding:8px 18px}
+h1{letter-spacing:-1.5px;line-height:1.1;margin:34px 0 8px;font-size:clamp(32px,5vw,46px)}p{margin:0 0 20px;color:#46645d}
+.panel{background:#fff;border:1px solid #dae4dc;box-shadow:0 12px 28px #243e2910;border-radius:24px;overflow:hidden}
+#banner{background:#105442;color:white;padding:22px 26px;display:flex;gap:16px;align-items:center}#banner span{display:grid;place-items:center;border:1px solid #ffffff55;width:46px;height:46px;border-radius:50%;font-size:24px;flex-shrink:0}
+small{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:700;color:#c6f793;display:block}strong{font-size:clamp(18px,3vw,25px);letter-spacing:-.6px;line-height:1.25;display:block;margin-top:4px}
+table{table-layout:fixed;width:100%;border-collapse:collapse;text-align:center}tr{border-bottom:1px solid #e2ebe4}td,th{padding:11px 9px}thead th{padding-top:18px;vertical-align:top}th:first-child,td:first-child{padding-left:24px;text-align:left;width:22%}th:last-child,td:last-child{padding-right:24px}
+label{display:flex;align-items:center;font-size:12px;font-weight:500;color:#53746c;gap:6px}input{margin:0;accent-color:#116650;width:14px;height:14px}em{font:500 14px/1.5 system-ui;display:block;color:#5b716c}
+td button{width:100%;border-radius:12px;padding:11px 0;transition:transform .13s}button:hover{transform:translateY(-2px);filter:brightness(.97)}:focus-visible{outline:3px solid #1468d1;outline-offset:1px}
+.yes{color:#0c5f46;background:#d9f4e6}.maybe{background:#fff0c6;color:#845909}.no{background:#ffe4df;color:#993939}.blank{background:#f3f5f4;color:#647670}
+.winner{background:#f2faed}tfoot tr{border:0}tfoot td{font-size:14px;font-weight:700;padding:16px 8px}tfoot em{font-size:12px}.note{margin:20px 4px;font-size:14px}footer{color:#58706a;font-size:12px;margin-top:30px}
+@media(max-width:625px){main{padding:18px 10px}td,th{padding:9px 3px;font-size:13px}td button,tfoot td,em{font-size:12px}th:first-child,td:first-child{padding-left:9px;width:26%}th:last-child,td:last-child{padding-right:7px}label{font-size:10px;gap:3px}input{width:12px;height:12px}#banner{padding:15px 12px;gap:10px}#banner span{width:32px;height:32px}p{font-size:14px}tfoot em{font-size:10px}td button{min-height:44px}.logo{font-size:17px}td button span{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main><nav><div class="logo"><div class="mark" aria-hidden="true">✓</div>Group Date Poll</div><button id="reset">↻ Reset</button></nav>
+<h1>Team dinner</h1><p>Pick a time together. Tap any vote to change it or mark someone as required.</p>
+<section class="panel"><div id="banner" role="status"><span aria-hidden="true">✦</span><div><small id="state"></small><strong id="best"></strong></div></div>
+<table aria-label="Votes for team dinner"><thead><tr><th scope="col">Guests<em>6 people</em></th><th scope="col">Fri, Jan 8<em>18:00</em></th><th scope="col">Sat, Jan 9<em>19:00</em></th><th scope="col">Sun, Jan 10<em>17:00</em></th></tr></thead>
+<tbody id="grid"></tbody><tfoot><tr><th scope="row">Results</th><td></td><td></td><td></td></tr></tfoot></table></section>
+<p class="note">Try changing Lia’s Friday vote to Yes. Required guests must confirm. More Yes votes win, then more Maybe votes. Ties stay visible.</p>
+<footer>Interactive sample · Local time · The Dart ranking engine runs in your browser. No data is sent or saved.</footer></main>
+<!-- SDK-LICENSE -->
+<script>function registerDemo(callback){window.rankDates=callback}</script>
+<script>/* DART-SOLVER */</script>
+<script>
+const guests=['Lia','Sam','Noah','Maya','Kai','Emi'], slots=['fri','sat','sun'], dates=['Fri, Jan 8 · 18:00','Sat, Jan 9 · 19:00','Sun, Jan 10 · 17:00'];
+const order=['','yes','maybe','no'], names=['No reply','Yes','Maybe','No'], icons=['–','✓','?','×'], grid=document.getElementById('grid');
+let ballots;
+function render(){
+ const required=guests.filter((g,i)=>grid.rows[i].querySelector('input').checked);
+ const {best,results}=JSON.parse(rankDates(JSON.stringify({guests,slots,required,ballots})));
+ document.getElementById('state').textContent=['Waiting for a match','Best time','Tied for first'][Math.min(2,best.length)];
+ document.getElementById('best').textContent=best.map(s=>dates[slots.indexOf(s)]).join('  /  ') || 'No confirmed time yet';
+ slots.forEach((s,j)=>{
+   const [yes,maybe,no,missing,veto,pending]=results[s], cell=document.querySelector('tfoot tr').cells[j+1];
+   cell.textContent=yes+' yes · '+maybe+' maybe';
+   const detail=document.createElement('em');
+   detail.textContent=veto.length?'Unavailable · '+veto.join(', '):pending.length?'Waiting · '+pending.join(', '):best.includes(s)?'Recommended':!yes?'No confirmations':missing+' unanswered';
+   cell.append(detail);
+   document.querySelectorAll('tr').forEach(tr=>tr.cells[j+1].classList.toggle('winner',best.includes(s)));
+   guests.forEach((g,i)=>{
+    const vote=ballots[g][s]||'', k=order.indexOf(vote), b=grid.rows[i].cells[j+1].firstChild;
+    b.className=vote||'blank';b.innerHTML='<span>'+icons[k]+' &nbsp;</span>'+names[k];
+    b.setAttribute('aria-label',g+', '+dates[j]+', '+names[k]+'. Change to '+names[(k+1)%4]);
+   });
+ });
+}
+function reset(){
+ ballots={};grid.replaceChildren();
+ guests.forEach((g,i)=>{
+  ballots[g]={};const tr=grid.insertRow(),h=document.createElement('th');h.scope='row';h.innerHTML=g+'<label><input type="checkbox" aria-label="Require '+g+'">Required</label>';tr.append(h);
+  const input=h.querySelector('input');input.checked=i===0;input.onchange=render;
+  slots.forEach((s,j)=>{
+   const v=order[[[3,1,2],[1,1,1],[1,2,1],[1,1,3],[1,0,1],[2,3,0]][i][j]];if(v)ballots[g][s]=v;
+   const b=document.createElement('button');tr.insertCell().append(b);
+   b.onclick=()=>{const next=order[(order.indexOf(ballots[g][s]||'')+1)%4];if(next)ballots[g][s]=next;else delete ballots[g][s];render()};
+  })
+ });render()
+}
+document.getElementById('reset').onclick=reset;reset()
+</script></body></html>

@@ -1,0 +1,11 @@
+.github/
+.dart_tool/
+build/
+coverage/
+example/.dart_tool/
+example/build/
+tool/
+test/
+docs/
+**/pubspec.lock
+.DS_Store

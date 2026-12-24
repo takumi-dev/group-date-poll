@@ -1,0 +1,15 @@
+name: group_date_poll
+description: Add a group date poll to Flutter with yes, maybe and no votes, required guests and stable ranking. No backend required.
+version: 0.1.0
+repository: https://github.com/takumi-dev/group-date-poll
+issue_tracker: https://github.com/takumi-dev/group-date-poll/issues
+topics: [calendar, scheduling, polls, voting]
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+  flutter: '>=3.24.0'
+dependencies:
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
