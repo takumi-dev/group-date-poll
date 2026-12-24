@@ -17,14 +17,14 @@ td button{width:100%;border-radius:12px;padding:11px 0;transition:transform .13s
 .yes{color:#0c5f46;background:#d9f4e6}.maybe{background:#fff0c6;color:#845909}.no{background:#ffe4df;color:#993939}.blank{background:#f3f5f4;color:#647670}
 .winner{background:#f2faed}tfoot tr{border:0}tfoot td{font-size:14px;font-weight:700;padding:16px 8px}tfoot em{font-size:12px}.note{margin:20px 4px;font-size:14px}footer{color:#58706a;font-size:12px;margin-top:30px}
 @media(max-width:625px){main{padding:18px 10px}td,th{padding:9px 3px;font-size:13px}td button,tfoot td,em{font-size:12px}th:first-child,td:first-child{padding-left:9px;width:26%}th:last-child,td:last-child{padding-right:7px}label{font-size:10px;gap:3px}input{width:12px;height:12px}#banner{padding:15px 12px;gap:10px}#banner span{width:32px;height:32px}p{font-size:14px}tfoot em{font-size:10px}td button{min-height:44px}.logo{font-size:17px}td button span{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
+</style><style>.dx{border:1px solid #7774;background:#ffffffb3;border-radius:18px;padding:16px 18px;margin:22px 0;color:#28273a;font-size:14px}.dxrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dx b{margin-right:auto}.dx select{display:inline-block;width:auto;padding:7px;border:1px solid #8885;margin:0 0 0 6px;border-radius:9px;background:white;font-size:14px}.dx button{color:#fff;background:#262538;padding:10px 20px;border-radius:30px;font-size:14px}.dx button:hover{background:#433a6b}.dx details{margin-top:9px}.dx summary{cursor:pointer}.dx textarea{width:100%;border:none;background:#1b1d2a;color:#efffeb;padding:14px;border-radius:12px;display:block;margin:12px 0 0;font:12px/1.6 monospace;white-space:pre;overflow:auto}.dx span{display:block;font-size:12px}</style></head>
 <body><main><nav><div class="logo"><div class="mark" aria-hidden="true">✓</div>Group Date Poll</div><button id="reset">↻ Reset</button></nav>
 <h1>Team dinner</h1><p>Pick a time together. Tap any vote to change it or mark someone as required.</p>
 <section class="panel"><div id="banner" role="status"><span aria-hidden="true">✦</span><div><small id="state"></small><strong id="best"></strong></div></div>
 <table aria-label="Votes for team dinner"><thead><tr><th scope="col">Guests<em>6 people</em></th><th scope="col">Fri, Jan 8<em>18:00</em></th><th scope="col">Sat, Jan 9<em>19:00</em></th><th scope="col">Sun, Jan 10<em>17:00</em></th></tr></thead>
 <tbody id="grid"></tbody><tfoot><tr><th scope="row">Results</th><td></td><td></td><td></td></tr></tfoot></table></section>
 <p class="note">Try changing Lia’s Friday vote to Yes. Required guests must confirm. More Yes votes win, then more Maybe votes. Ties stay visible.</p>
-<footer>Interactive sample · Local time · The Dart ranking engine runs in your browser. No data is sent or saved.</footer></main>
+<aside class="dx"><div class="dxrow"><b>Flutter · main.dart</b><label>Flutter layout<select id="layout"><option value="table">Table</option><option value="cards">Cards</option><option value="calendar">Calendar</option></select></label><button type="button" id="copySource">Copy code</button></div><details><summary>View generated code</summary><textarea rows="11" id="code" readonly spellcheck="false" aria-label="Generated Flutter code"></textarea></details><span id="copyStatus" role="status"></span></aside><footer>Interactive sample · Local time · The Dart ranking engine runs in your browser. No data is sent or saved.</footer></main>
 <!-- SDK-LICENSE -->
 <script>function registerDemo(callback){window.rankDates=callback}</script>
 <script>/* DART-SOLVER */</script>
@@ -34,6 +34,7 @@ const order=['','yes','maybe','no'], names=['No reply','Yes','Maybe','No'], icon
 let ballots;
 function render(){
  const required=guests.filter((g,i)=>grid.rows[i].querySelector('input').checked);
+ if(window.pollCodeReady)pollSource();
  const {best,results}=JSON.parse(rankDates(JSON.stringify({guests,slots,required,ballots})));
  document.getElementById('state').textContent=['Waiting for a match','Best time','Tied for first'][Math.min(2,best.length)];
  document.getElementById('best').textContent=best.map(s=>dates[slots.indexOf(s)]).join('  /  ') || 'No confirmed time yet';
@@ -64,4 +65,54 @@ function reset(){
  });render()
 }
 document.getElementById('reset').onclick=reset;reset()
-</script></body></html>
+</script><script>
+const sourceArea=document.getElementById('code'),copyStatus=document.getElementById('copyStatus');
+function showSource(text){
+ sourceArea.value=text;
+ document.getElementById('copySource').disabled=!text;
+ copyStatus.textContent='';
+}
+document.getElementById('copySource').onclick=async()=>{
+ const value=sourceArea.value;
+ try{await navigator.clipboard.writeText(value);copyStatus.textContent='Copied to clipboard.'}
+ catch{
+  document.querySelector('.dx details').open=true;sourceArea.focus();sourceArea.select();
+  copyStatus.textContent='Code selected. Press Ctrl+C or ⌘C to copy.';
+ }
+};
+function dartString(s){return JSON.stringify(s).replaceAll('$',()=>String.fromCharCode(92)+'$').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')}
+function pollSource(){
+ const layout=document.getElementById('layout').value;
+ const gs=guests.map((g,i)=>"Guest('"+g+"', '"+g+"', essential: "+grid.rows[i].querySelector('input').checked+")");
+ const slotsCode=slots.map((s,i)=>"PollSlot('"+s+"', "+dartString(dates[i])+", date: DateTime(2027, 1, "+(8+i)+"))");
+ const votes=guests.map(g=>"'"+g+"': {"+Object.entries(ballots[g]).map(([s,v])=>"'"+s+"': Vote."+v).join(', ')+"}");
+ showSource(`// Keep compatibility with Flutter 3.24.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:group_date_poll/group_date_poll.dart';
+
+void main() {
+  var poll = DatePoll(
+    guests: const [
+      ${gs.join(',\n      ')},
+    ],
+    slots: [
+      ${slotsCode.join(',\n      ')},
+    ],
+    ballots: const {
+      ${votes.join(',\n      ')},
+    },
+  );
+  runApp(MaterialApp(home: Scaffold(body: SafeArea(
+    child: SingleChildScrollView(child: StatefulBuilder(
+      builder: (context, update) => GroupDatePoll(
+        poll: poll, voterId: 'Lia',
+        layout: PollLayout.${layout},
+        onChanged: (next) => update(() => poll = next),
+      ),
+    )),
+  ))));
+}`);
+}
+document.getElementById('layout').onchange=pollSource;
+pollSource();window.pollCodeReady=true;</script></body></html>

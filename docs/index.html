@@ -17,14 +17,14 @@ td button{width:100%;border-radius:12px;padding:11px 0;transition:transform .13s
 .yes{color:#0c5f46;background:#d9f4e6}.maybe{background:#fff0c6;color:#845909}.no{background:#ffe4df;color:#993939}.blank{background:#f3f5f4;color:#647670}
 .winner{background:#f2faed}tfoot tr{border:0}tfoot td{font-size:14px;font-weight:700;padding:16px 8px}tfoot em{font-size:12px}.note{margin:20px 4px;font-size:14px}footer{color:#58706a;font-size:12px;margin-top:30px}
 @media(max-width:625px){main{padding:18px 10px}td,th{padding:9px 3px;font-size:13px}td button,tfoot td,em{font-size:12px}th:first-child,td:first-child{padding-left:9px;width:26%}th:last-child,td:last-child{padding-right:7px}label{font-size:10px;gap:3px}input{width:12px;height:12px}#banner{padding:15px 12px;gap:10px}#banner span{width:32px;height:32px}p{font-size:14px}tfoot em{font-size:10px}td button{min-height:44px}.logo{font-size:17px}td button span{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
+</style><style>.dx{border:1px solid #7774;background:#ffffffb3;border-radius:18px;padding:16px 18px;margin:22px 0;color:#28273a;font-size:14px}.dxrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dx b{margin-right:auto}.dx select{display:inline-block;width:auto;padding:7px;border:1px solid #8885;margin:0 0 0 6px;border-radius:9px;background:white;font-size:14px}.dx button{color:#fff;background:#262538;padding:10px 20px;border-radius:30px;font-size:14px}.dx button:hover{background:#433a6b}.dx details{margin-top:9px}.dx summary{cursor:pointer}.dx textarea{width:100%;border:none;background:#1b1d2a;color:#efffeb;padding:14px;border-radius:12px;display:block;margin:12px 0 0;font:12px/1.6 monospace;white-space:pre;overflow:auto}.dx span{display:block;font-size:12px}</style></head>
 <body><main><nav><div class="logo"><div class="mark" aria-hidden="true">✓</div>Group Date Poll</div><button id="reset">↻ Reset</button></nav>
 <h1>Team dinner</h1><p>Pick a time together. Tap any vote to change it or mark someone as required.</p>
 <section class="panel"><div id="banner" role="status"><span aria-hidden="true">✦</span><div><small id="state"></small><strong id="best"></strong></div></div>
 <table aria-label="Votes for team dinner"><thead><tr><th scope="col">Guests<em>6 people</em></th><th scope="col">Fri, Jan 8<em>18:00</em></th><th scope="col">Sat, Jan 9<em>19:00</em></th><th scope="col">Sun, Jan 10<em>17:00</em></th></tr></thead>
 <tbody id="grid"></tbody><tfoot><tr><th scope="row">Results</th><td></td><td></td><td></td></tr></tfoot></table></section>
 <p class="note">Try changing Lia’s Friday vote to Yes. Required guests must confirm. More Yes votes win, then more Maybe votes. Ties stay visible.</p>
-<footer>Interactive sample · Local time · The Dart ranking engine runs in your browser. No data is sent or saved.</footer></main>
+<aside class="dx"><div class="dxrow"><b>Flutter · main.dart</b><label>Flutter layout<select id="layout"><option value="table">Table</option><option value="cards">Cards</option><option value="calendar">Calendar</option></select></label><button type="button" id="copySource">Copy code</button></div><details><summary>View generated code</summary><textarea rows="11" id="code" readonly spellcheck="false" aria-label="Generated Flutter code"></textarea></details><span id="copyStatus" role="status"></span></aside><footer>Interactive sample · Local time · The Dart ranking engine runs in your browser. No data is sent or saved.</footer></main>
 <!--
 Copyright 2012, the Dart project authors.
 
@@ -183,10 +183,10 @@ if(!(a instanceof A.m))return J.ar.prototype
 return a},
 cM(a,b){if(a==null)return b==null
 if(typeof a!="object")return b!=null&&a===b
-return J.af(a).L(a,b)},
+return J.af(a).M(a,b)},
 eb(a,b){if(typeof b==="number")if(Array.isArray(a)||A.h1(a,a[v.dispatchPropertyName]))if(b>>>0===b&&b<a.length)return a[b]
 return J.bh(a).l(a,b)},
-cN(a,b){return J.bh(a).N(a,b)},
+cN(a,b){return J.bh(a).O(a,b)},
 ec(a,b){return J.fV(a).H(a,b)},
 cO(a,b){return J.bh(a).D(a,b)},
 bi(a){return J.af(a).gA(a)},
@@ -277,7 +277,7 @@ break}++k}if(t){r={}
 for(q=0,k=0;k<m.length;m.length===l||(0,A.dV)(m),++k,q=p){s=m[k]
 c.a(a.l(0,s))
 p=q+1
-r[s]=q}o=A.cT(a.gK(),!0,c)
+r[s]=q}o=A.cT(a.gL(),!0,c)
 n=new A.a5(r,o,b.h("@<0>").q(c).h("a5<1,2>"))
 n.$keys=m
 return n}return new A.aC(A.eF(a,b,c),b.h("@<0>").q(c).h("aC<1,2>"))},
@@ -312,7 +312,7 @@ if(typeof a=="number"||A.cZ(a))return J.az(a)
 if(typeof a=="string")return JSON.stringify(a)
 if(a instanceof A.Y)return a.i(0)
 t=$.ea()
-for(s=0;s<1;++s){r=t[s].aD(a)
+for(s=0;s<1;++s){r=t[s].aE(a)
 if(r!=null)return r}return"Instance of '"+A.bM(a)+"'"},
 z(a){var t
 if(a<=65535)return String.fromCharCode(a)
@@ -1436,10 +1436,10 @@ if(!Array.isArray(a))return new A.bX(a,Object.create(null))
 for(t=0;t<a.length;++t)a[t]=A.cw(a[t])
 return a},
 dk(a,b,c){return new A.aJ(a,b)},
-fl(a){return a.aI()},
+fl(a){return a.aJ()},
 eS(a,b){return new A.cp(a,[],A.fS())},
 eT(a,b,c){var t,s=new A.aq(""),r=A.eS(s,b)
-r.P(a)
+r.R(a)
 t=s.a
 return t.charCodeAt(0)==0?t:t},
 bX:function bX(a,b){this.a=a
@@ -1601,20 +1601,20 @@ m=A.cd(m,m)
 for(t=new A.a7(a,A.k(a).h("a7<1,2>")).gp(0),s=u.N,r=u.S;t.k();){q=t.d
 p=q.b
 if(p.gv(p))m.C(0,q.a,A.de(p,s,r))}o=new A.br(o,n,A.de(m,s,u.Q))
-o.ae(a,b,c)
+o.ae(a,b,null,c)
 return o},
 df(a){var t,s,r,q=A.eG(u.N)
 for(t=a.$ti,s=new A.V(a,a.gj(0),t.h("V<C.E>")),t=t.h("C.E");s.k();){r=s.d
 if(r==null)r=t.a(r)
-if(B.c.aC(r).length===0||!q.u(0,r))throw A.e(A.bk("IDs must be nonblank and unique"))}if(q.a===0)throw A.e(A.bk("Add at least one guest and date"))
+if(B.c.aD(r).length===0||!q.u(0,r))throw A.e(A.bk("IDs must be nonblank and unique"))}if(q.a===0)throw A.e(A.bk("Add at least one guest and date"))
 return q},
-ep(a){return a.J(0,new A.c5(),u.N,u.Q)},
+ep(a){return a.K(0,new A.c5(),u.N,u.Q)},
 A:function A(a,b){this.a=a
 this.b=b},
 M:function M(a,b,c){this.a=a
 this.b=b
 this.c=c},
-O:function O(a){this.a=a},
+O:function O(a){this.b=a},
 D:function D(a,b,c,d,e,f,g,h){var _=this
 _.a=a
 _.b=b
@@ -1625,15 +1625,15 @@ _.f=f
 _.r=g
 _.w=h},
 br:function br(a,b,c){var _=this
-_.a=a
-_.b=b
-_.c=c
-_.e=_.d=$},
+_.b=a
+_.c=b
+_.d=c
+_.f=_.e=$},
 c2:function c2(){},
 c3:function c3(){},
 c5:function c5(){},
 c4:function c4(){},
-c6:function c6(){},
+c6:function c6(a){this.a=a},
 c1:function c1(a){this.a=a},
 dX(a){return v.mangledGlobalNames[a]},
 h8(a){throw A.w(A.dl(a),new Error())},
@@ -1645,7 +1645,7 @@ var w=[A,J,B]
 var $={}
 A.cR.prototype={}
 J.bu.prototype={
-L(a,b){return a===b},
+M(a,b){return a===b},
 gA(a){return A.bL(a)},
 i(a){return"Instance of '"+A.bM(a)+"'"},
 gt(a){return A.ae(A.cY(this))}}
@@ -1656,7 +1656,7 @@ gt(a){return A.ae(u.y)},
 $ij:1,
 $iav:1}
 J.aF.prototype={
-L(a,b){return null==b},
+M(a,b){return null==b},
 i(a){return"null"},
 gA(a){return 0},
 $ij:1}
@@ -1679,13 +1679,13 @@ J.aI.prototype={
 gA(a){return 0},
 i(a){return String(a)}}
 J.q.prototype={
-N(a,b){return new A.Q(a,A.I(a).h("@<1>").q(b).h("Q<1,2>"))},
+O(a,b){return new A.Q(a,A.I(a).h("@<1>").q(b).h("Q<1,2>"))},
 u(a,b){A.I(a).c.a(b)
 a.$flags&1&&A.d6(a,29)
 a.push(b)},
 D(a,b){if(!(b<a.length))return A.u(a,b)
 return a[b]},
-gaz(a){if(a.length>0)return a[0]
+gaA(a){if(a.length>0)return a[0]
 throw A.e(A.ew())},
 ac(a,b){var t,s,r,q,p,o=A.I(a)
 o.h("a(1,1)?").a(b)
@@ -1696,12 +1696,12 @@ if(b==null)b=J.fu()
 if(t===2){s=a[0]
 r=a[1]
 o=b.$2(s,r)
-if(typeof o!=="number")return o.aH()
+if(typeof o!=="number")return o.aI()
 if(o>0){a[0]=r
 a[1]=s}return}q=0
 if(o.c.b(null))for(p=0;p<a.length;++p)if(a[p]===void 0){a[p]=null;++q}a.sort(A.fQ(b,2))
-if(q>0)this.am(a,q)},
-am(a,b){var t,s=a.length
+if(q>0)this.an(a,q)},
+an(a,b){var t,s=a.length
 for(;t=s-1,s>0;s=t)if(a[t]===null){a[t]=void 0;--b
 if(b===0)break}},
 gn(a){return a.length===0},
@@ -1720,7 +1720,7 @@ $id:1,
 $ib:1,
 $ih:1}
 J.bv.prototype={
-aD(a){var t,s,r
+aE(a){var t,s,r
 if(!Array.isArray(a))return null
 t=a.$flags|0
 if((t&4)!==0)s="const, "
@@ -1746,12 +1746,12 @@ H(a,b){var t
 A.dF(b)
 if(a<b)return-1
 else if(a>b)return 1
-else if(a===b){if(a===0){t=this.gY(b)
-if(this.gY(a)===t)return 0
-if(this.gY(a))return-1
+else if(a===b){if(a===0){t=this.gZ(b)
+if(this.gZ(a)===t)return 0
+if(this.gZ(a))return-1
 return 1}return 0}else if(isNaN(a)){if(isNaN(b))return 0
 return 1}else return-1},
-gY(a){return a===0?1/a<0:a<0},
+gZ(a){return a===0?1/a<0:a<0},
 i(a){if(a===0&&1/a<0)return"-0.0"
 else return""+a},
 gA(a){var t,s,r,q,p=a|0
@@ -1762,10 +1762,10 @@ r=Math.pow(2,s)
 q=t<1?t/r:r/t
 return((q*9007199254740992|0)+(q*3542243181176521|0))*599197+s*1259&536870911},
 a5(a,b){var t
-if(a>0)t=this.an(a,b)
+if(a>0)t=this.ao(a,b)
 else{t=b>31?31:b
 t=a>>t>>>0}return t},
-an(a,b){return b>31?0:a>>>b},
+ao(a,b){return b>31?0:a>>>b},
 gt(a){return A.ae(u.H)},
 $iR:1,
 $ii:1,
@@ -1778,8 +1778,8 @@ J.bx.prototype={
 gt(a){return A.ae(u.V)},
 $ij:1}
 J.a6.prototype={
-M(a,b,c){return a.substring(b,A.eL(b,c,a.length))},
-aC(a){var t,s,r,q=a.trim(),p=q.length
+N(a,b,c){return a.substring(b,A.eL(b,c,a.length))},
+aD(a){var t,s,r,q=a.trim(),p=q.length
 if(p===0)return q
 if(0>=p)return A.u(q,0)
 if(q.charCodeAt(0)===133){t=J.eB(q,1)
@@ -1825,7 +1825,7 @@ l(a,b){return this.$ti.y[1].a(J.eb(this.a,b))},
 $id:1,
 $ih:1}
 A.Q.prototype={
-N(a,b){return new A.Q(this.a,this.$ti.h("@<1>").q(b).h("Q<1,2>"))},
+O(a,b){return new A.Q(this.a,this.$ti.h("@<1>").q(b).h("Q<1,2>"))},
 gG(){return this.a}}
 A.bA.prototype={
 i(a){return"LateInitializationError: "+this.a}}
@@ -1876,7 +1876,7 @@ A.aB.prototype={
 gn(a){return this.gj(this)===0},
 gv(a){return this.gj(this)!==0},
 i(a){return A.cg(this)},
-J(a,b,c,d){var t=A.cd(c,d)
+K(a,b,c,d){var t=A.cd(c,d)
 this.E(0,new A.c0(this,A.k(this).q(c).q(d).h("t<1,2>(3,4)").a(b),t))
 return t},
 $ix:1}
@@ -1886,21 +1886,21 @@ this.c.C(0,s.a,s.b)},
 $S(){return A.k(this.a).h("~(1,2)")}}
 A.a5.prototype={
 gj(a){return this.b.length},
-ga3(){var t=this.$keys
+ga2(){var t=this.$keys
 if(t==null){t=Object.keys(this.a)
 this.$keys=t}return t},
-aq(a){if(typeof a!="string")return!1
+ar(a){if(typeof a!="string")return!1
 if("__proto__"===a)return!1
 return this.a.hasOwnProperty(a)},
-l(a,b){if(!this.aq(b))return null
+l(a,b){if(!this.ar(b))return null
 return this.b[this.a[b]]},
 E(a,b){var t,s,r,q
 this.$ti.h("~(1,2)").a(b)
-t=this.ga3()
+t=this.ga2()
 s=this.b
 for(r=t.length,q=0;q<r;++q)b.$2(t[q],s[q])},
-gB(){return new A.a9(this.ga3(),this.$ti.h("a9<1>"))},
-gK(){return new A.a9(this.b,this.$ti.h("a9<2>"))}}
+gB(){return new A.a9(this.ga2(),this.$ti.h("a9<1>"))},
+gL(){return new A.a9(this.b,this.$ti.h("a9<2>"))}}
 A.a9.prototype={
 gj(a){return this.a.length},
 gn(a){return 0===this.a.length},
@@ -1949,7 +1949,7 @@ A.Y.prototype={
 i(a){var t=this.constructor,s=t==null?null:t.name
 return"Closure '"+A.dY(s==null?"unknown":s)+"'"},
 $iaj:1,
-gaG(){return this},
+gaH(){return this},
 $C:"$1",
 $R:1,
 $D:null}
@@ -1960,7 +1960,7 @@ i(a){var t=this.$static_name
 if(t==null)return"Closure of unknown static method"
 return"Closure '"+A.dY(t)+"'"}}
 A.ai.prototype={
-L(a,b){if(b==null)return!1
+M(a,b){if(b==null)return!1
 if(this===b)return!0
 if(!(b instanceof A.ai))return!1
 return this.$_target===b.$_target&&this.a===b.a},
@@ -1973,7 +1973,7 @@ gj(a){return this.a},
 gn(a){return this.a===0},
 gv(a){return this.a!==0},
 gB(){return new A.T(this,A.k(this).h("T<1>"))},
-gK(){return new A.U(this,A.k(this).h("U<2>"))},
+gL(){return new A.U(this,A.k(this).h("U<2>"))},
 l(a,b){var t,s,r,q,p=null
 if(typeof b=="string"){t=this.b
 if(t==null)return p
@@ -1983,10 +1983,10 @@ return r}else if(typeof b=="number"&&(b&0x3fffffff)===b){q=this.c
 if(q==null)return p
 s=q[b]
 r=s==null?p:s.b
-return r}else return this.aA(b)},
-aA(a){var t,s,r=this.d
+return r}else return this.aB(b)},
+aB(a){var t,s,r=this.d
 if(r==null)return null
-t=this.ak(r,a)
+t=this.al(r,a)
 s=this.a7(t,a)
 if(s<0)return null
 return t[s].b},
@@ -1994,19 +1994,19 @@ C(a,b,c){var t,s,r=this,q=A.k(r)
 q.c.a(b)
 q.y[1].a(c)
 if(typeof b=="string"){t=r.b
-r.a_(t==null?r.b=r.V():t,b,c)}else if(typeof b=="number"&&(b&0x3fffffff)===b){s=r.c
-r.a_(s==null?r.c=r.V():s,b,c)}else r.aB(b,c)},
-aB(a,b){var t,s,r,q,p=this,o=A.k(p)
+r.a_(t==null?r.b=r.W():t,b,c)}else if(typeof b=="number"&&(b&0x3fffffff)===b){s=r.c
+r.a_(s==null?r.c=r.W():s,b,c)}else r.aC(b,c)},
+aC(a,b){var t,s,r,q,p=this,o=A.k(p)
 o.c.a(a)
 o.y[1].a(b)
 t=p.d
-if(t==null)t=p.d=p.V()
+if(t==null)t=p.d=p.W()
 s=p.a6(a)
 r=t[s]
-if(r==null)t[s]=[p.W(a,b)]
+if(r==null)t[s]=[p.X(a,b)]
 else{q=p.a7(r,a)
 if(q>=0)r[q].b=b
-else r.push(p.W(a,b))}},
+else r.push(p.X(a,b))}},
 E(a,b){var t,s,r=this
 A.k(r).h("~(1,2)").a(b)
 t=r.e
@@ -2018,22 +2018,22 @@ a_(a,b,c){var t,s=A.k(this)
 s.c.a(b)
 s.y[1].a(c)
 t=a[b]
-if(t==null)a[b]=this.W(b,c)
+if(t==null)a[b]=this.X(b,c)
 else t.b=c},
-W(a,b){var t=this,s=A.k(t),r=new A.cc(s.c.a(a),s.y[1].a(b))
+X(a,b){var t=this,s=A.k(t),r=new A.cc(s.c.a(a),s.y[1].a(b))
 if(t.e==null)t.e=t.f=r
 else t.f=t.f.c=r;++t.a
 t.r=t.r+1&1073741823
 return r},
 a6(a){return J.bi(a)&1073741823},
-ak(a,b){return a[this.a6(b)]},
+al(a,b){return a[this.a6(b)]},
 a7(a,b){var t,s
 if(a==null)return-1
 t=a.length
 for(s=0;s<t;++s)if(J.cM(a[s].a,b))return s
 return-1},
 i(a){return A.cg(this)},
-V(){var t=Object.create(null)
+W(){var t=Object.create(null)
 t["<non-identifier-key>"]=t
 delete t["<non-identifier-key>"]
 return t},
@@ -2175,15 +2175,15 @@ return s},
 gj(a){return this.a},
 gn(a){return this.a===0},
 gv(a){return this.a!==0},
-O(a,b){var t,s
+P(a,b){var t,s
 if(typeof b=="string"&&b!=="__proto__"){t=this.b
 if(t==null)return!1
 return u.g.a(t[b])!=null}else if(typeof b=="number"&&(b&1073741823)===b){s=this.c
 if(s==null)return!1
-return u.g.a(s[b])!=null}else return this.ag(b)},
-ag(a){var t=this.d
+return u.g.a(s[b])!=null}else return this.ah(b)},
+ah(a){var t=this.d
 if(t==null)return!1
-return this.a2(t[J.bi(a)&1073741823],a)>=0},
+return this.a1(t[J.bi(a)&1073741823],a)>=0},
 u(a,b){var t,s,r=this
 r.$ti.c.a(b)
 if(typeof b=="string"&&b!=="__proto__"){t=r.b
@@ -2195,19 +2195,19 @@ t=q.d
 if(t==null)t=q.d=A.cV()
 s=J.bi(a)&1073741823
 r=t[s]
-if(r==null)t[s]=[q.S(a)]
-else{if(q.a2(r,a)>=0)return!1
-r.push(q.S(a))}return!0},
+if(r==null)t[s]=[q.T(a)]
+else{if(q.a1(r,a)>=0)return!1
+r.push(q.T(a))}return!0},
 a0(a,b){this.$ti.c.a(b)
 if(u.g.a(a[b])!=null)return!1
-a[b]=this.S(b)
+a[b]=this.T(b)
 return!0},
-S(a){var t=this,s=new A.bZ(t.$ti.c.a(a))
+T(a){var t=this,s=new A.bZ(t.$ti.c.a(a))
 if(t.e==null)t.e=t.f=s
 else t.f=t.f.b=s;++t.a
 t.r=t.r+1&1073741823
 return s},
-a2(a,b){var t,s
+a1(a,b){var t,s
 if(a==null)return-1
 t=a.length
 for(s=0;s<t;++s)if(J.cM(a[s].a,b))return s
@@ -2231,10 +2231,10 @@ gp(a){return new A.V(a,this.gj(a),A.aw(a).h("V<f.E>"))},
 D(a,b){return this.l(a,b)},
 gn(a){return this.gj(a)===0},
 gv(a){return!this.gn(a)},
-O(a,b){var t,s=this.gj(a)
+P(a,b){var t,s=this.gj(a)
 for(t=0;t<s;++t){if(J.cM(this.l(a,t),b))return!0
 if(s!==this.gj(a))throw A.e(A.Z(a))}return!1},
-N(a,b){return new A.Q(a,A.aw(a).h("@<f.E>").q(b).h("Q<1,2>"))},
+O(a,b){return new A.Q(a,A.aw(a).h("@<f.E>").q(b).h("Q<1,2>"))},
 i(a){return A.cQ(a,"[","]")}}
 A.v.prototype={
 E(a,b){var t,s,r,q=A.k(this)
@@ -2242,7 +2242,7 @@ q.h("~(v.K,v.V)").a(b)
 for(t=this.gB(),t=t.gp(t),q=q.h("v.V");t.k();){s=t.gm()
 r=this.l(0,s)
 b.$2(s,r==null?q.a(r):r)}},
-J(a,b,c,d){var t,s,r,q,p,o=A.k(this)
+K(a,b,c,d){var t,s,r,q,p,o=A.k(this)
 o.q(c).q(d).h("t<1,2>(v.K,v.V)").a(b)
 t=A.cd(c,d)
 for(s=this.gB(),s=s.gp(s),o=o.h("v.V");s.k();){r=s.gm()
@@ -2255,7 +2255,7 @@ gn(a){var t=this.gB()
 return t.gn(t)},
 gv(a){var t=this.gB()
 return!t.gn(t)},
-gK(){return new A.b4(this,A.k(this).h("b4<v.K,v.V>"))},
+gL(){return new A.b4(this,A.k(this).h("b4<v.K,v.V>"))},
 i(a){return A.cg(this)},
 $ix:1}
 A.ch.prototype={
@@ -2295,16 +2295,16 @@ gj(a){return this.a.a},
 gB(){var t=this.a
 return new A.T(t,A.k(t).h("T<1>"))},
 i(a){return A.cg(this.a)},
-gK(){var t=this.a
+gL(){var t=this.a
 return new A.U(t,A.k(t).h("U<2>"))},
-J(a,b,c,d){return this.a.J(0,this.$ti.q(c).q(d).h("t<1,2>(3,4)").a(b),c,d)},
+K(a,b,c,d){return this.a.K(0,this.$ti.q(c).q(d).h("t<1,2>(3,4)").a(b),c,d)},
 $ix:1}
 A.aY.prototype={}
 A.ap.prototype={
 gn(a){return this.a===0},
 gv(a){return this.a!==0},
-ap(a){var t
-for(t=a.gp(a);t.k();)if(!this.O(0,t.gm()))return!1
+aq(a){var t
+for(t=a.gp(a);t.k();)if(!this.P(0,t.gm()))return!1
 return!0},
 i(a){return A.cQ(this,"{","}")},
 D(a,b){var t,s,r,q=this
@@ -2321,28 +2321,28 @@ l(a,b){var t,s=this.b
 if(s==null)return this.c.l(0,b)
 else if(typeof b!="string")return null
 else{t=s[b]
-return typeof t=="undefined"?this.al(b):t}},
-gj(a){return this.b==null?this.c.a:this.I().length},
+return typeof t=="undefined"?this.am(b):t}},
+gj(a){return this.b==null?this.c.a:this.J().length},
 gn(a){return this.gj(0)===0},
 gv(a){return this.gj(0)>0},
 gB(){if(this.b==null){var t=this.c
 return new A.T(t,A.k(t).h("T<1>"))}return new A.bY(this)},
-gK(){var t,s=this
+gL(){var t,s=this
 if(s.b==null){t=s.c
-return new A.U(t,A.k(t).h("U<2>"))}return A.eJ(s.I(),new A.co(s),u.N,u.z)},
+return new A.U(t,A.k(t).h("U<2>"))}return A.eJ(s.J(),new A.co(s),u.N,u.z)},
 E(a,b){var t,s,r,q,p=this
 u.x.a(b)
 if(p.b==null)return p.c.E(0,b)
-t=p.I()
+t=p.J()
 for(s=0;s<t.length;++s){r=t[s]
 q=p.b[r]
 if(typeof q=="undefined"){q=A.cw(p.a[r])
 p.b[r]=q}b.$2(r,q)
 if(t!==p.c)throw A.e(A.Z(p))}},
-I(){var t=u.M.a(this.c)
+J(){var t=u.M.a(this.c)
 if(t==null)t=this.c=A.F(Object.keys(this.a),u.s)
 return t},
-al(a){var t
+am(a){var t
 if(!Object.prototype.hasOwnProperty.call(this.a,a))return null
 t=A.cw(this.a[a])
 return this.b[a]=t}}
@@ -2353,12 +2353,12 @@ A.bY.prototype={
 gj(a){return this.a.gj(0)},
 D(a,b){var t=this.a
 if(t.b==null)t=t.gB().D(0,b)
-else{t=t.I()
+else{t=t.J()
 if(!(b<t.length))return A.u(t,b)
 t=t[b]}return t},
 gp(a){var t=this.a
 if(t.b==null){t=t.gB()
-t=t.gp(t)}else{t=t.I()
+t=t.gp(t)}else{t=t.J()
 t=new J.a3(t,t.length,A.I(t).h("a3<1>"))}return t}}
 A.bo.prototype={}
 A.bq.prototype={}
@@ -2368,12 +2368,12 @@ return(this.b!=null?"Converting object to an encodable object failed:":"Converti
 A.bz.prototype={
 i(a){return"Cyclic error in JSON stringify"}}
 A.c9.prototype={
-ar(a,b){var t=A.fH(a,this.gau().a)
+au(a,b){var t=A.fH(a,this.gav().a)
 return t},
-av(a,b){var t=A.eT(a,this.gaw().b,null)
+aw(a,b){var t=A.eT(a,this.gaz().b,null)
 return t},
-gaw(){return B.y},
-gau(){return B.x}}
+gaz(){return B.y},
+gav(){return B.x}}
 A.cb.prototype={}
 A.ca.prototype={}
 A.cq.prototype={
@@ -2385,7 +2385,7 @@ o=!(o<n&&(a.charCodeAt(o)&64512)===56320)}else o=!1
 if(!o)if(p===56320){p=r-1
 p=!(p>=0&&(a.charCodeAt(p)&64512)===55296)}else p=!1
 else p=!0
-if(p){if(r>s)t.a+=B.c.M(a,s,r)
+if(p){if(r>s)t.a+=B.c.N(a,s,r)
 s=r+1
 p=A.z(92)
 t.a+=p
@@ -2401,7 +2401,7 @@ p=A.z(p<10?48+p:87+p)
 t.a+=p
 p=q&15
 p=A.z(p<10?48+p:87+p)
-t.a+=p}}continue}if(q<32){if(r>s)t.a+=B.c.M(a,s,r)
+t.a+=p}}continue}if(q<32){if(r>s)t.a+=B.c.N(a,s,r)
 s=r+1
 p=A.z(92)
 t.a+=p
@@ -2430,19 +2430,19 @@ t.a+=p
 p=q&15
 p=A.z(p<10?48+p:87+p)
 t.a+=p
-break}}else if(q===34||q===92){if(r>s)t.a+=B.c.M(a,s,r)
+break}}else if(q===34||q===92){if(r>s)t.a+=B.c.N(a,s,r)
 s=r+1
 p=A.z(92)
 t.a+=p
 p=A.z(q)
 t.a+=p}}if(s===0)t.a+=a
-else if(s<n)t.a+=B.c.M(a,s,n)},
-R(a){var t,s,r,q
+else if(s<n)t.a+=B.c.N(a,s,n)},
+S(a){var t,s,r,q
 for(t=this.a,s=t.length,r=0;r<s;++r){q=t[r]
 if(a==null?q==null:a===q)throw A.e(new A.bz(a,null))}B.a.u(t,a)},
-P(a){var t,s,r,q,p=this
+R(a){var t,s,r,q,p=this
 if(p.aa(a))return
-p.R(a)
+p.S(a)
 try{t=p.b.$1(a)
 if(!p.aa(t)){r=A.dk(a,null,p.ga4())
 throw A.e(r)}r=p.a
@@ -2460,24 +2460,24 @@ return!0}else if(typeof a=="string"){t=r.c
 t.a+='"'
 r.ab(a)
 t.a+='"'
-return!0}else if(u.j.b(a)){r.R(a)
-r.aE(a)
+return!0}else if(u.j.b(a)){r.S(a)
+r.aF(a)
 t=r.a
 if(0>=t.length)return A.u(t,-1)
 t.pop()
-return!0}else if(u.G.b(a)){r.R(a)
-s=r.aF(a)
+return!0}else if(u.G.b(a)){r.S(a)
+s=r.aG(a)
 t=r.a
 if(0>=t.length)return A.u(t,-1)
 t.pop()
 return s}else return!1},
-aE(a){var t,s,r=this.c
+aF(a){var t,s,r=this.c
 r.a+="["
 t=J.bh(a)
-if(t.gv(a)){this.P(t.l(a,0))
+if(t.gv(a)){this.R(t.l(a,0))
 for(s=1;s<t.gj(a);++s){r.a+=","
-this.P(t.l(a,s))}}r.a+="]"},
-aF(a){var t,s,r,q,p,o,n=this,m={}
+this.R(t.l(a,s))}}r.a+="]"},
+aG(a){var t,s,r,q,p,o,n=this,m={}
 if(a.gn(a)){n.c.a+="{}"
 return!0}t=a.gj(a)*2
 s=A.eH(t,null,!1,u.X)
@@ -2492,7 +2492,7 @@ n.ab(A.E(s[r]))
 q.a+='":'
 o=r+1
 if(!(o<t))return A.u(s,o)
-n.P(s[o])}q.a+="}"
+n.R(s[o])}q.a+="}"
 return!0}}
 A.cr.prototype={
 $2(a,b){var t,s
@@ -2506,7 +2506,7 @@ A.cp.prototype={
 ga4(){var t=this.c.a
 return t.charCodeAt(0)==0?t:t}}
 A.bU.prototype={
-i(a){return this.aj()},
+i(a){return this.ak()},
 $idg:1}
 A.l.prototype={}
 A.bl.prototype={
@@ -2515,25 +2515,25 @@ if(t!=null)return"Assertion failed: "+A.bs(t)
 return"Assertion failed"}}
 A.aX.prototype={}
 A.X.prototype={
-gU(){return"Invalid argument"+(!this.a?"(s)":"")},
-gT(){return""},
-i(a){var t=this,s=t.c,r=s==null?"":" ("+s+")",q=t.d,p=q==null?"":": "+q,o=t.gU()+r+p
+gV(){return"Invalid argument"+(!this.a?"(s)":"")},
+gU(){return""},
+i(a){var t=this,s=t.c,r=s==null?"":" ("+s+")",q=t.d,p=q==null?"":": "+q,o=t.gV()+r+p
 if(!t.a)return o
-return o+t.gT()+": "+A.bs(t.gX())},
-gX(){return this.b}}
+return o+t.gU()+": "+A.bs(t.gY())},
+gY(){return this.b}}
 A.aU.prototype={
-gX(){return A.dG(this.b)},
-gU(){return"RangeError"},
-gT(){var t,s=this.e,r=this.f
+gY(){return A.dG(this.b)},
+gV(){return"RangeError"},
+gU(){var t,s=this.e,r=this.f
 if(s==null)t=r!=null?": Not less than or equal to "+A.o(r):""
 else if(r==null)t=": Not greater than or equal to "+A.o(s)
 else if(r>s)t=": Not in inclusive range "+A.o(s)+".."+A.o(r)
 else t=r<s?": Valid value range is empty":": Only valid value is "+A.o(s)
 return t}}
 A.bt.prototype={
-gX(){return A.c_(this.b)},
-gU(){return"RangeError"},
-gT(){if(A.c_(this.b)<0)return": index must not be negative"
+gY(){return A.c_(this.b)},
+gV(){return"RangeError"},
+gU(){if(A.c_(this.b)<0)return": index must not be negative"
 var t=this.f
 if(t===0)return": no indices are valid"
 return": index should be less than "+t},
@@ -2557,7 +2557,7 @@ A.c7.prototype={
 i(a){var t=this.a,s=""!==t?"FormatException: "+t:"FormatException"
 return s}}
 A.b.prototype={
-N(a,b){return A.ei(this,A.k(this).h("b.E"),b)},
+O(a,b){return A.ei(this,A.k(this).h("b.E"),b)},
 gj(a){var t,s=this.gp(this)
 for(t=0;s.k();)++t
 return t},
@@ -2574,7 +2574,7 @@ A.aS.prototype={
 gA(a){return A.m.prototype.gA.call(this,0)},
 i(a){return"null"}}
 A.m.prototype={$im:1,
-L(a,b){return this===b},
+M(a,b){return this===b},
 gA(a){return A.bL(this)},
 i(a){return"Instance of '"+A.bM(this)+"'"},
 gt(a){return A.fW(this)},
@@ -2585,12 +2585,12 @@ i(a){var t=this.a
 return t.charCodeAt(0)==0?t:t},
 $ieN:1}
 A.cK.prototype={
-$1(a){var t,s,r,q,p,o,n,m,l,k=u.a,j=k.a(B.i.ar(A.E(a),null)),i=u.j,h=u.N,g=J.cN(i.a(j.l(0,"guests")),h),f=J.cN(i.a(j.l(0,"slots")),h),e=g.$ti
+$1(a){var t,s,r,q,p,o,n,m,l,k=u.a,j=k.a(B.i.au(A.E(a),null)),i=u.j,h=u.N,g=J.cN(i.a(j.l(0,"guests")),h),f=J.cN(i.a(j.l(0,"slots")),h),e=g.$ti
 i=e.h("M(f.E)").a(new A.cF(J.cN(i.a(j.l(0,"required")),h)))
 t=f.$ti
 s=t.h("O(f.E)").a(new A.cG())
 r=A.eo(A.ep(k.a(j.l(0,"ballots"))),new A.y(g,i,e.h("y<f.E,M>")),new A.y(f,s,t.h("y<f.E,O>")))
-t=r.gao()
+t=r.gap()
 s=A.I(t)
 e=s.h("y<1,c>")
 k=A.cf(new A.y(t,s.h("c(1)").a(new A.cH()),e),e.h("C.E"))
@@ -2604,19 +2604,19 @@ n=p.w
 m=A.I(n)
 l=m.h("y<1,c>")
 n=A.cf(new A.y(n,m.h("c(1)").a(new A.cJ()),l),l.h("C.E"))
-i.C(0,p.a.a,A.F([p.c,p.d,p.e,p.f,o,n],s))}return B.i.av(A.eE(["best",k,"results",i],h,u.K),null)},
+i.C(0,p.a.b,A.F([p.c,p.d,p.e,p.f,o,n],s))}return B.i.aw(A.eE(["best",k,"results",i],h,u.K),null)},
 $S:6}
 A.cF.prototype={
 $1(a){var t
 A.E(a)
 t=this.a
-return new A.M(a,a,t.O(t,a))},
+return new A.M(a,a,t.P(t,a))},
 $S:7}
 A.cG.prototype={
 $1(a){return new A.O(A.E(a))},
 $S:8}
 A.cH.prototype={
-$1(a){return u.i.a(a).a.a},
+$1(a){return u.i.a(a).a.b},
 $S:9}
 A.cI.prototype={
 $1(a){return u.O.a(a).b},
@@ -2625,35 +2625,48 @@ A.cJ.prototype={
 $1(a){return u.O.a(a).b},
 $S:0}
 A.A.prototype={
-aj(){return"Vote."+this.b}}
+ak(){return"Vote."+this.b}}
 A.M.prototype={}
 A.O.prototype={}
 A.D.prototype={
-gZ(){return this.r.length===0&&this.w.length===0&&this.c>0},
-a1(a){var t,s,r,q,p=this
+gI(){return this.r.length===0&&this.w.length===0&&this.c>0},
+ag(a){var t,s,r,q,p=this
 if(p.r.length!==0)t=2
-else t=p.gZ()?0:1
+else t=p.gI()?0:1
 if(a.r.length!==0)s=2
-else s=a.gZ()?0:1
+else s=a.gI()?0:1
 s=[B.b.H(t,s),B.b.H(a.c,p.c),B.b.H(a.d,p.d)]
 t=s.length
 r=0
 for(;r<t;++r){q=s[r]
 if(q!==0)return q}return 0}}
 A.br.prototype={
-ae(a,b,c){var t,s,r=this.a,q=A.I(r),p=A.df(new A.y(r,q.h("c(1)").a(new A.c2()),q.h("y<1,c>")))
-q=this.b
+ae(a,b,c,d){var t,s,r=this.b,q=A.I(r),p=A.df(new A.y(r,q.h("c(1)").a(new A.c2()),q.h("y<1,c>")))
+q=this.c
 r=A.I(q)
 t=A.df(new A.y(q,r.h("c(1)").a(new A.c3()),r.h("y<1,c>")))
 for(r=new A.a7(a,A.k(a).h("a7<1,2>")).gp(0);r.k();){s=r.d
-if(!p.O(0,s.a)||!t.ap(s.b.gB()))throw A.e(A.bk("Unknown guest or date in ballots"))}},
-ai(a){var t,s,r,q,p,o,n,m,l,k,j,i,h,g=this.b
+if(!p.P(0,s.a)||!t.aq(s.b.gB()))throw A.e(A.bk("Unknown guest or date in ballots"))}},
+a3(a,b){var t,s,r,q=a.r.length!==0
+if(q)t=2
+else t=a.gI()?0:1
+s=b.r.length!==0
+if(s)r=2
+else r=b.gI()?0:1
+if(t!==r){if(q)q=2
+else q=a.gI()?0:1
+if(s)t=2
+else t=b.gI()?0:1
+t=B.b.H(q,t)
+q=t}else q=a.ag(b)
+return q},
+aj(a){var t,s,r,q,p,o,n,m,l,k,j,i,h,g=this.c
 if(!(a<g.length))return A.u(g,a)
 t=g[a]
 g=u.D
 s=A.F([],g)
 r=A.F([],g)
-for(g=this.a,q=g.length,p=t.a,o=this.c,n=0,m=0,l=0,k=0;k<q;++k){j=g[k]
+for(g=this.b,q=g.length,p=t.b,o=this.d,n=0,m=0,l=0,k=0;k<q;++k){j=g[k]
 i=o.l(0,j.a)
 h=i==null?null:i.l(0,p)
 i=h===B.k
@@ -2662,30 +2675,30 @@ else if(h===B.l)++m
 else if(h===B.e)++l
 if(j.c&&!i)B.a.u(h===B.e?s:r,j)}g=u.O
 return new A.D(t,a,n,m,l,q-n-m-l,A.al(s,g),A.al(r,g))},
-ga9(){var t,s,r=this,q=r.d
+ga9(){var t,s,r=this,q=r.e
 if(q===$){t=u.i
-s=A.al(A.eI(r.b.length,r.gah(),t),t)
-r.d!==$&&A.dW()
-r.d=s
+s=A.al(A.eI(r.c.length,r.gai(),t),t)
+r.e!==$&&A.dW()
+r.e=s
 q=s}return q},
-ga8(){var t,s,r,q=this,p=q.e
+ga8(){var t,s,r,q=this,p=q.f
 if(p===$){t=u.i
 s=A.cf(q.ga9(),t)
-B.a.ac(s,new A.c6())
+B.a.ac(s,new A.c6(q))
 r=A.al(s,t)
-q.e!==$&&A.dW()
-q.e=r
+q.f!==$&&A.dW()
+q.f=r
 p=r}return p},
-gao(){var t=this.ga8(),s=A.I(t)
+gap(){var t=this.ga8(),s=A.I(t)
 return A.al(new A.aZ(t,s.h("av(1)").a(new A.c1(this)),s.h("aZ<1>")),u.i)}}
 A.c2.prototype={
 $1(a){return u.O.a(a).a},
 $S:0}
 A.c3.prototype={
-$1(a){return u.A.a(a).a},
+$1(a){return u.A.a(a).b},
 $S:11}
 A.c5.prototype={
-$2(a,b){return new A.t(A.E(a),u.a.a(b).J(0,new A.c4(),u.N,u.S),u.v)},
+$2(a,b){return new A.t(A.E(a),u.a.a(b).K(0,new A.c4(),u.N,u.S),u.v)},
 $S:12}
 A.c4.prototype={
 $2(a,b){return new A.t(A.E(a),A.eq(B.z,A.E(b),u.S),u.r)},
@@ -2694,17 +2707,20 @@ A.c6.prototype={
 $2(a,b){var t,s=u.i
 s.a(a)
 s.a(b)
-t=a.a1(b)
+t=this.a.a3(a,b)
 return t===0?B.b.H(a.b,b.b):t},
 $S:14}
 A.c1.prototype={
-$1(a){u.i.a(a)
-return a.gZ()&&a.a1(B.a.gaz(this.a.ga8()))===0},
+$1(a){var t
+u.i.a(a)
+if(a.gI()){t=this.a
+t=t.a3(a,B.a.gaA(t.ga8()))===0}else t=!1
+return t},
 $S:15};(function aliases(){var t=J.a0.prototype
 t.ad=t.i})();(function installTearOffs(){var t=hunkHelpers._static_2,s=hunkHelpers._static_1,r=hunkHelpers._instance_1u
 t(J,"fu","eA",16)
 s(A,"fS","fl",1)
-r(A.br.prototype,"gah","ai",10)})();(function inheritance(){var t=hunkHelpers.mixin,s=hunkHelpers.inherit,r=hunkHelpers.inheritMany
+r(A.br.prototype,"gai","aj",10)})();(function inheritance(){var t=hunkHelpers.mixin,s=hunkHelpers.inherit,r=hunkHelpers.inheritMany
 s(A.m,null)
 r(A.m,[A.cR,J.bu,A.aV,J.a3,A.b,A.aA,A.l,A.V,A.aN,A.b_,A.B,A.am,A.aB,A.Y,A.b2,A.ck,A.ci,A.v,A.cc,A.aL,A.aM,A.aK,A.N,A.bW,A.cs,A.ap,A.bZ,A.aa,A.f,A.b5,A.bf,A.bo,A.bq,A.cq,A.bU,A.aW,A.cm,A.c7,A.t,A.aS,A.aq,A.M,A.O,A.D,A.br])
 r(J.bu,[J.bw,J.aF,J.aH,J.aG,J.aI,J.ak,J.a6])
@@ -2979,6 +2995,7 @@ const order=['','yes','maybe','no'], names=['No reply','Yes','Maybe','No'], icon
 let ballots;
 function render(){
  const required=guests.filter((g,i)=>grid.rows[i].querySelector('input').checked);
+ if(window.pollCodeReady)pollSource();
  const {best,results}=JSON.parse(rankDates(JSON.stringify({guests,slots,required,ballots})));
  document.getElementById('state').textContent=['Waiting for a match','Best time','Tied for first'][Math.min(2,best.length)];
  document.getElementById('best').textContent=best.map(s=>dates[slots.indexOf(s)]).join('  /  ') || 'No confirmed time yet';
@@ -3009,4 +3026,54 @@ function reset(){
  });render()
 }
 document.getElementById('reset').onclick=reset;reset()
-</script></body></html>
+</script><script>
+const sourceArea=document.getElementById('code'),copyStatus=document.getElementById('copyStatus');
+function showSource(text){
+ sourceArea.value=text;
+ document.getElementById('copySource').disabled=!text;
+ copyStatus.textContent='';
+}
+document.getElementById('copySource').onclick=async()=>{
+ const value=sourceArea.value;
+ try{await navigator.clipboard.writeText(value);copyStatus.textContent='Copied to clipboard.'}
+ catch{
+  document.querySelector('.dx details').open=true;sourceArea.focus();sourceArea.select();
+  copyStatus.textContent='Code selected. Press Ctrl+C or ⌘C to copy.';
+ }
+};
+function dartString(s){return JSON.stringify(s).replaceAll('$',()=>String.fromCharCode(92)+'$').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')}
+function pollSource(){
+ const layout=document.getElementById('layout').value;
+ const gs=guests.map((g,i)=>"Guest('"+g+"', '"+g+"', essential: "+grid.rows[i].querySelector('input').checked+")");
+ const slotsCode=slots.map((s,i)=>"PollSlot('"+s+"', "+dartString(dates[i])+", date: DateTime(2027, 1, "+(8+i)+"))");
+ const votes=guests.map(g=>"'"+g+"': {"+Object.entries(ballots[g]).map(([s,v])=>"'"+s+"': Vote."+v).join(', ')+"}");
+ showSource(`// Keep compatibility with Flutter 3.24.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:group_date_poll/group_date_poll.dart';
+
+void main() {
+  var poll = DatePoll(
+    guests: const [
+      ${gs.join(',\n      ')},
+    ],
+    slots: [
+      ${slotsCode.join(',\n      ')},
+    ],
+    ballots: const {
+      ${votes.join(',\n      ')},
+    },
+  );
+  runApp(MaterialApp(home: Scaffold(body: SafeArea(
+    child: SingleChildScrollView(child: StatefulBuilder(
+      builder: (context, update) => GroupDatePoll(
+        poll: poll, voterId: 'Lia',
+        layout: PollLayout.${layout},
+        onChanged: (next) => update(() => poll = next),
+      ),
+    )),
+  ))));
+}`);
+}
+document.getElementById('layout').onchange=pollSource;
+pollSource();window.pollCodeReady=true;</script></body></html>

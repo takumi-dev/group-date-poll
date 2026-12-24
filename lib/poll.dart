@@ -28,7 +28,10 @@ final class Guest {
 /// A candidate time. Format its label in the viewer's timezone.
 final class PollSlot {
   /// Use a persistent ID such as a UTC instant, never a list index.
-  const PollSlot(this.id, this.label);
+  const PollSlot(this.id, this.label, {this.date});
+
+  /// Civil date in the viewer's timezone. Required only for calendar layout.
+  final DateTime? date;
 
   /// Unique candidate ID.
   final String id;
@@ -87,7 +90,8 @@ final class Tally {
 final class DatePoll {
   /// Takes a deep snapshot and rejects missing, duplicate and unknown IDs.
   DatePoll(
-      {required Iterable<Guest> guests,
+      {this.ranking,
+      required Iterable<Guest> guests,
       required Iterable<PollSlot> slots,
       Map<String, Map<String, Vote>> ballots = const {}})
       : guests = List.unmodifiable(guests),
@@ -117,6 +121,13 @@ final class DatePoll {
     return result;
   }
 
+  /// Custom ordering within an eligibility tier. Return zero for a tie.
+  /// Negative puts the first slot ahead. Required attendance is always respected.
+  final Comparator<Tally>? ranking;
+  int _order(Tally a, Tally b) => a._tier != b._tier
+      ? a._tier.compareTo(b._tier)
+      : ranking?.call(a, b) ?? a._compare(b);
+
   /// The people in the poll.
   final List<Guest> guests;
 
@@ -138,7 +149,10 @@ final class DatePoll {
       row[slotId] = vote;
     }
     return DatePoll(
-        guests: guests, slots: slots, ballots: {...ballots, guestId: row});
+        ranking: ranking,
+        guests: guests,
+        slots: slots,
+        ballots: {...ballots, guestId: row});
   }
 
   /// A JSON-ready representation of votes only.
@@ -179,11 +193,11 @@ final class DatePoll {
   /// Confirmed options first, then unresolved, then vetoed. Stable on ties.
   late final List<Tally> ranked =
       List.unmodifiable(<Tally>[...tallies]..sort((a, b) {
-          final c = a._compare(b);
+          final c = _order(a, b);
           return c == 0 ? a._index.compareTo(b._index) : c;
         }));
 
   /// All equally strong eligible choices, or an empty list. Never silently resolves a tie.
   List<Tally> get best => List.unmodifiable(
-      ranked.where((t) => t.ready && t._compare(ranked.first) == 0));
+      ranked.where((t) => t.ready && _order(t, ranked.first) == 0));
 }

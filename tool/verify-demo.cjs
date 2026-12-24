@@ -19,6 +19,13 @@ async function main() {
     await page.getByText('Fri, Jan 8 · 18:00', {exact:true}).waitFor();
     await page.getByRole('button', {name:/Reset/}).click();
     await page.getByText('Sat, Jan 9 · 19:00', {exact:true}).waitFor();
+    const code = await page.locator('#code').inputValue();
+    assert.ok(code.includes('GroupDatePoll('));
+    await page.getByRole('button', {name: 'Copy code'}).click();
+    await page.locator('#copyStatus').filter({hasText:/Copied|selected/}).waitFor();
+    if (await page.locator('.dx details[open]').count()) {
+      await page.locator('.dx summary').click();
+    }
     assert.deepEqual(errors, []);
     assert.ok(await page.evaluate(() =>
       document.documentElement.scrollWidth <= window.innerWidth));

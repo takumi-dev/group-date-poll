@@ -100,4 +100,50 @@ void main() {
         home: Scaffold(body: GroupDatePoll(poll: empty))));
     expect(find.byType(ChoiceChip), findsNothing);
   });
+  test('custom ranking preserves veto, ties and updates', () {
+    var p = DatePoll(
+        guests: const [a, b],
+        slots: const [x, y],
+        ranking: (l, r) => l.yes.compareTo(r.yes));
+    p = p.withVote('a', 'x', Vote.yes).withVote('a', 'y', Vote.yes);
+    expect(p.best.length, 2);
+    p = p.withVote('b', 'x', Vote.yes);
+    expect(p.best.single.slot, y);
+    expect(p.withVote('a', 'y', Vote.no).best.single.slot, x);
+  });
+  testWidgets('table edits only the active guest with a custom control',
+      (tester) async {
+    VoteChange? edit;
+    await tester.pumpWidget(MaterialApp(
+        theme: ThemeData(splashFactory: InkRipple.splashFactory),
+        home: Scaffold(
+            body: GroupDatePoll(
+                poll: empty,
+                voterId: 'a',
+                onChanged: (_) {},
+                layout: PollLayout.table,
+                voteBuilder: (c, t, v, s, toggle) => TextButton(
+                    onPressed: toggle, child: Text(t.slot.id + v.name)),
+                onVoteChanged: (e) => edit = e))));
+    await tester.tap(find.text('xyes'));
+    await tester.pumpAndSettle();
+    expect(edit, (guestId: 'a', slotId: 'x', vote: Vote.yes));
+  });
+  testWidgets('calendar groups slots by day', (tester) async {
+    final p = DatePoll(guests: const [
+      a
+    ], slots: [
+      PollSlot('x', 'Morning', date: DateTime(2027, 1, 4)),
+      PollSlot('y', 'Afternoon', date: DateTime(2027, 1, 5))
+    ]);
+    await tester.pumpWidget(MaterialApp(
+        theme: ThemeData(splashFactory: InkRipple.splashFactory),
+        home: Scaffold(
+            body: SingleChildScrollView(
+                child: GroupDatePoll(poll: p, layout: PollLayout.calendar)))));
+    expect(find.text('Morning'), findsOneWidget);
+    await tester.tap(find.text('5'));
+    await tester.pumpAndSettle();
+    expect(find.text('Afternoon'), findsOneWidget);
+  });
 }

@@ -10,6 +10,10 @@ Flutterアプリに日程投票を組み込めます。必須参加者の返事�
 
 ## Try it in a minute
 
+Choose cards, a guest table or a calendar. Override ranking and vote controls independently. Click **Copy code** in the demo to generate a runnable Flutter app from your current settings.
+
+[Customization & API](docs/API.md) · [Generated example](example/lib/playground.dart) · [Benchmark](docs/API.md#reproduce-the-microbenchmark)
+
 Click Lia’s Friday vote twice. The first click clears her No. The second confirms Friday and moves the recommendation from Saturday to Friday.
 
 Open [the single HTML file](docs/index.html) locally in a modern browser after downloading it. No sign-in, build or server is needed for the demo.
@@ -29,7 +33,7 @@ dependencies:
 ```dart
 import 'package:group_date_poll/group_date_poll.dart';
 
-final poll = DatePoll(
+var poll = DatePoll(
   guests: const [Guest('lia', 'Lia', essential: true), Guest('sam', 'Sam')],
   slots: const [PollSlot('fri', 'Fri 18:00'), PollSlot('sat', 'Sat 19:00')],
 )
@@ -42,7 +46,7 @@ final choice = poll.best.single.slot.id; // sat
 
 ## Add the voting widget
 
-Keep `poll` in the state of your screen, then render it inside a scrollable parent.
+Use a mutable State field such as `late DatePoll poll`. Initialize it in `initState`, then render the widget inside a scrollable parent. For the complete app see [main.dart](example/lib/main.dart).
 
 ```dart
 GroupDatePoll(

@@ -8,6 +8,17 @@ Lia の金曜日の回答を2回クリックします。1回目で未回答、2�
 
 <img src="docs/widget.png" width="320" alt="Flutter poll with a pending Saturday and a confirmed Sunday">
 
+## カスタマイズ
+
+デモで投票と必須参加者を変更し、Flutter layout を選ぶと「Copy code」でその状態の main.dart をコピーできます。プレビューは全員の投票表で、生成したアプリは Lia の回答を編集します。実際のアプリでは `voterId` をログイン中の参加者に合わせてください。
+
+- `PollLayout.cards` が標準です。`table` で一覧、`calendar` で月別表示になります。カレンダーでは全候補の `PollSlot.date` に表示先の現地日付を設定します。
+- `PollTheme` で各回答の色やアイコン、カード余白を設定できます。`voteBuilder` を使えば、選択と取り消しの処理を残してボタンだけ変更できます。
+- `DatePoll(ranking: (a, b) => a.no.compareTo(b.no), ...)` で同じ参加条件の中で欠席の少ない日を優先します。同率は0を返します。参加条件そのものを変える場合は `tallies` を使います。
+- `onChanged` が画面用の新しい状態を、`onVoteChanged` が参加者ID・候補ID・新しい回答を返します。取り消したときは回答が `null` です。
+
+[APIと実測値](docs/API.md) ・ [生成コードの例](example/lib/playground.dart)
+
 ## 導入
 
 Flutter 3.24以上、Dart 3.5以上を使います。`pubspec.yaml` に追加して `flutter pub get` を実行します。
@@ -23,7 +34,7 @@ dependencies:
 ```dart
 import 'package:group_date_poll/group_date_poll.dart';
 
-final poll = DatePoll(
+var poll = DatePoll(
   guests: const [Guest('lia', 'Lia', essential: true), Guest('sam', 'Sam')],
   slots: const [PollSlot('fri', 'Fri 18:00'), PollSlot('sat', 'Sat 19:00')],
 )
