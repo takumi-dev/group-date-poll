@@ -27,6 +27,9 @@ jobs:
       - run: flutter pub get
       - run: dart analyze --fatal-infos
       - run: flutter test --no-pub
+      - name: Validate the pub.dev archive without uploading
+        if: matrix.version == 'stable'
+        run: dart pub publish --dry-run
       - run: dart tool/build_demo.dart
       - run: flutter build web --release
         working-directory: example

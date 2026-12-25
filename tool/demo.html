@@ -1,97 +1,535 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Group Date Poll · Plan a team dinner</title>
+<title data-ja="Group Date Poll · 食事会の日程調整">Group Date Poll · Plan a team dinner</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#163c34;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:990px;margin:auto;padding:32px 24px}nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:19px;font-weight:750;letter-spacing:-.6px;display:flex;align-items:center;gap:9px}.mark{background:#136550;color:#ddff9e;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;font-size:24px}
-button,input{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;font-size:14px;font-weight:600}
-#reset{border-radius:24px;background:#fff;border:1px solid #d8e5db;padding:8px 18px}
-h1{letter-spacing:-1.5px;line-height:1.1;margin:34px 0 8px;font-size:clamp(32px,5vw,46px)}p{margin:0 0 20px;color:#46645d}
-.panel{background:#fff;border:1px solid #dae4dc;box-shadow:0 12px 28px #243e2910;border-radius:24px;overflow:hidden}
-#banner{background:#105442;color:white;padding:22px 26px;display:flex;gap:16px;align-items:center}#banner span{display:grid;place-items:center;border:1px solid #ffffff55;width:46px;height:46px;border-radius:50%;font-size:24px;flex-shrink:0}
-small{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:700;color:#c6f793;display:block}strong{font-size:clamp(18px,3vw,25px);letter-spacing:-.6px;line-height:1.25;display:block;margin-top:4px}
-table{table-layout:fixed;width:100%;border-collapse:collapse;text-align:center}tr{border-bottom:1px solid #e2ebe4}td,th{padding:11px 9px}thead th{padding-top:18px;vertical-align:top}th:first-child,td:first-child{padding-left:24px;text-align:left;width:22%}th:last-child,td:last-child{padding-right:24px}
-label{display:flex;align-items:center;font-size:12px;font-weight:500;color:#53746c;gap:6px}input{margin:0;accent-color:#116650;width:14px;height:14px}em{font:500 14px/1.5 system-ui;display:block;color:#5b716c}
-td button{width:100%;border-radius:12px;padding:11px 0;transition:transform .13s}button:hover{transform:translateY(-2px);filter:brightness(.97)}:focus-visible{outline:3px solid #1468d1;outline-offset:1px}
-.yes{color:#0c5f46;background:#d9f4e6}.maybe{background:#fff0c6;color:#845909}.no{background:#ffe4df;color:#993939}.blank{background:#f3f5f4;color:#647670}
-.winner{background:#f2faed}tfoot tr{border:0}tfoot td{font-size:14px;font-weight:700;padding:16px 8px}tfoot em{font-size:12px}.note{margin:20px 4px;font-size:14px}footer{color:#58706a;font-size:12px;margin-top:30px}
-@media(max-width:625px){main{padding:18px 10px}td,th{padding:9px 3px;font-size:13px}td button,tfoot td,em{font-size:12px}th:first-child,td:first-child{padding-left:9px;width:26%}th:last-child,td:last-child{padding-right:7px}label{font-size:10px;gap:3px}input{width:12px;height:12px}#banner{padding:15px 12px;gap:10px}#banner span{width:32px;height:32px}p{font-size:14px}tfoot em{font-size:10px}td button{min-height:44px}.logo{font-size:17px}td button span{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><style>.dx{border:1px solid #7774;background:#ffffffb3;border-radius:18px;padding:16px 18px;margin:22px 0;color:#28273a;font-size:14px}.dxrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dx b{margin-right:auto}.dx select{display:inline-block;width:auto;padding:7px;border:1px solid #8885;margin:0 0 0 6px;border-radius:9px;background:white;font-size:14px}.dx button{color:#fff;background:#262538;padding:10px 20px;border-radius:30px;font-size:14px}.dx button:hover{background:#433a6b}.dx details{margin-top:9px}.dx summary{cursor:pointer}.dx textarea{width:100%;border:none;background:#1b1d2a;color:#efffeb;padding:14px;border-radius:12px;display:block;margin:12px 0 0;font:12px/1.6 monospace;white-space:pre;overflow:auto}.dx span{display:block;font-size:12px}</style></head>
-<body><main><nav><div class="logo"><div class="mark" aria-hidden="true">✓</div>Group Date Poll</div><button id="reset">↻ Reset</button></nav>
-<h1>Team dinner</h1><p>Pick a time together. Tap any vote to change it or mark someone as required.</p>
-<section class="panel"><div id="banner" role="status"><span aria-hidden="true">✦</span><div><small id="state"></small><strong id="best"></strong></div></div>
-<table aria-label="Votes for team dinner"><thead><tr><th scope="col">Guests<em>6 people</em></th><th scope="col">Fri, Jan 8<em>18:00</em></th><th scope="col">Sat, Jan 9<em>19:00</em></th><th scope="col">Sun, Jan 10<em>17:00</em></th></tr></thead>
-<tbody id="grid"></tbody><tfoot><tr><th scope="row">Results</th><td></td><td></td><td></td></tr></tfoot></table></section>
-<p class="note">Try changing Lia’s Friday vote to Yes. Required guests must confirm. More Yes votes win, then more Maybe votes. Ties stay visible.</p>
-<aside class="dx"><div class="dxrow"><b>Flutter · main.dart</b><label>Flutter layout<select id="layout"><option value="table">Table</option><option value="cards">Cards</option><option value="calendar">Calendar</option></select></label><button type="button" id="copySource">Copy code</button></div><details><summary>View generated code</summary><textarea rows="11" id="code" readonly spellcheck="false" aria-label="Generated Flutter code"></textarea></details><span id="copyStatus" role="status"></span></aside><footer>Interactive sample · Local time · The Dart ranking engine runs in your browser. No data is sent or saved.</footer></main>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f5;color:#182f29;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1184px;margin:auto;padding:22px 32px 36px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input[type=checkbox]{cursor:pointer}
+button{background:none;border:0;padding:0;font-weight:600;font-size:14px}
+button:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid #1586da;outline-offset:2px}
+svg{width:19px;height:19px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+nav,.line,.logo,.actions,.toolbar,.caption,.switch,button,h2{display:flex;align-items:center;gap:9px}
+nav,.line,.toolbar{justify-content:space-between}
+nav{padding-bottom:19px;border-bottom:1px solid #dce4df}
+.logo{font-size:20px;font-weight:750;letter-spacing:-.7px}
+.logo svg{width:36px;height:36px;padding:6px;border-radius:11px;color:#c8fa92;background:#135947}
+.actions{gap:22px}a{color:#315a50;font-size:14px;font-weight:600;text-underline-offset:4px}
+#reset,.device,#jump{border:1px solid #d9e1dc;background:white;padding:9px 15px;border-radius:10px}
+#jump{display:none}
+header{margin:26px 0 22px}
+h1{font-size:clamp(26px,3.3vw,36px);letter-spacing:-1.1px;line-height:1.25;margin:0 0 7px}
+p{margin:0;color:#587068}header p{font-size:15px}
+header .use-case{margin:16px 0 4px;font-size:17px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:26px;align-items:start}
+.preview{min-width:0}
+.switch{background:#e7ece8;padding:4px;gap:2px;border-radius:12px}
+.switch button{color:#52665f;justify-content:center;min-height:36px;padding:6px 14px;border-radius:9px;white-space:nowrap}
+.switch [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #1b35261c;color:#105c46}
+.device{justify-content:center;min-height:44px}
+.device[aria-pressed=true]{background:#dff2e9;color:#105c46;border-color:#77ab98}
+.toolbar{margin-bottom:14px}
+.panel{background:white;border-radius:20px;box-shadow:0 5px 15px #1f382508;border:1px solid #dde5df;overflow:hidden}
+#frame{container-type:inline-size;--tint:color-mix(in srgb,var(--accent) 6%,white);--soft:color-mix(in srgb,var(--accent) 14%,white)}
+#frame.phone{max-width:395px;margin:auto;border:10px solid #20302f;border-radius:40px;box-shadow:0 10px 32px #14222124;background:white}
+.phone .panel{max-height:730px;overflow:auto;scrollbar-width:thin;border:0;border-radius:30px}
+.phone:after{content:"";display:block;width:96px;height:4px;border-radius:6px;margin:8px auto;background:#20302f}
+#banner{background:var(--accent);color:white;padding:21px 26px;min-height:104px;position:relative;isolation:isolate;overflow:hidden}
+#banner .caption{font-size:13px;font-weight:650;color:#fff;gap:7px}
+.caption svg{color:#ffe082;fill:currentColor;width:16px;height:16px}
+#best{font-size:clamp(20px,3.6cqw,26px);letter-spacing:-.5px;display:block;line-height:1.35;margin-top:5px;max-width:72%}
+#dinner{width:215px;height:130px;position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:-1;stroke:none}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center}
+td,th{padding:8px 9px;overflow-wrap:anywhere}
+tr{border-bottom:1px solid #e8ede9}
+th:first-child{text-align:left;width:24%;padding-left:22px}
+th:last-child,td:last-child{padding-right:20px}
+thead th,tfoot td,tfoot th{padding-block:13px}
+em,.help,footer,.note,.counts{display:block;font-size:13px;color:#62736d;font-style:normal;font-weight:400}
+.guest{display:flex;align-items:center;gap:11px}
+.avatar{display:grid;place-items:center;border-radius:50%;width:34px;height:34px;font-size:14px;color:#374740}
+.required{display:flex;align-items:center;font-size:11px;font-weight:500;gap:4px;color:#586b65;cursor:pointer}
+input[type=checkbox]{margin:0;accent-color:var(--accent);width:13px;height:13px}
+.vote{width:100%;border-radius:10px;min-height:42px;padding:5px;justify-content:center;gap:6px;overflow-wrap:anywhere;line-height:1.3}
+.vote svg{width:17px;height:17px;stroke-width:2.4}
+.yes{color:var(--accent);background:var(--soft)}
+.maybe{color:#885907;background:#fff2ce}
+.no{color:#a44440;background:#fce6e4}
+.blank{color:#63756e;background:#f0f3f2}
+.vote.icons{width:42px;border-radius:50%;margin:auto}
+.vote.symbols{font-size:19px}
+.winner{background:var(--tint);color:var(--accent)}
+tfoot tr{border:0}tfoot td{font-size:14px;font-weight:650}tfoot em{font-size:12px}
+.tryrow{margin:15px 0 8px;flex-wrap:wrap}
+#try{color:#12614d;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.note{line-height:1.65}
+aside{padding:21px}
+h2{font-size:18px;margin:0;letter-spacing:-.25px}
+h2 svg{color:#156449}
+.setting{margin-top:19px}
+.setting .line{margin-bottom:8px;font-weight:650;font-size:14px}
+code{font:12px/1.5 ui-monospace,monospace;color:#52716a}
+#colors{display:flex;justify-content:space-between;padding:3px 4px}
+#colors button{width:34px;height:34px;border-radius:50%;background:var(--color);justify-content:center;color:white}
+#colors [aria-pressed=true]{outline:2px solid var(--color);outline-offset:3px}
+#colors [aria-pressed=false] svg{display:none}
+aside .switch button{padding:5px;flex:1;font-size:13px}
+#labels{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#labels input,select{min-width:0;width:100%;border:1px solid #dce3de;border-radius:9px;background:#fff;text-align:center;padding:8px 3px;font-size:14px;line-height:1.6}
+select{text-align:left;padding:8px 12px}
+.help{margin-top:9px;font-size:12px}
+.dx{border-top:1px solid #e1e8e4;margin-top:21px;padding-top:18px;font-size:14px}
+#api{color:#145f4d;display:block;margin:5px 0;font-size:13px}
+#copySource{width:100%;padding:12px;justify-content:center;color:white;background:#154e40;border-radius:11px;margin:16px 0 10px}
+#copyStatus{display:block;font-size:12px}
+#viewSource,#back{font-size:13px;color:#355b50;margin:0 auto;text-decoration:underline;text-underline-offset:3px}
+#back,.short{display:none}
+dialog{border:0;padding:18px;width:min(920px,96vw);border-radius:16px;color:inherit}
+dialog::backdrop{background:#102b25a6}
+dialog textarea{height:68vh}
+dialog button{background:#ebf1ee;padding:6px 12px;border-radius:8px}
+.dialogActions{display:flex;gap:8px}
+textarea{width:100%;border:none;background:#172d29;color:#efffeb;padding:14px;border-radius:12px;display:block;margin:12px 0 0;font:12px/1.6 monospace;white-space:pre;overflow:auto}
+footer{margin-top:26px;border-top:1px solid #dde5df;padding-top:16px}
+#editor{padding:12px 20px;flex-wrap:wrap;font-size:14px;border-bottom:1px solid #e8ede9}
+#editor select{width:auto;margin-left:9px;padding:5px 10px}
+#editor .required{font-size:13px}
+.candidates{display:grid;gap:12px;padding:16px}
+.candidate{border-radius:14px;padding:16px;border:1px solid #dce5df}
+.candidate.winner{border-color:var(--accent)}
+.candidate .line{flex-wrap:wrap;font-size:16px}
+.status{font-size:12px;font-weight:600}
+.meter{background:#e2eae6;border-radius:4px;margin:10px 0 5px;height:6px;overflow:hidden}
+.meter div{height:100%;background:var(--accent)}
+.choices{display:flex;gap:8px;margin-top:12px}
+.choices .vote{max-width:130px;margin:0;border:1px solid transparent}
+.choices .vote[aria-pressed=false]{background:white;border-color:#dadee0;color:#586b65}
+.choices .vote[aria-pressed=true]{border-color:currentColor}
+.month{padding:15px 20px 0;text-align:center}
+.days{display:grid;grid-template-columns:repeat(7,1fr);margin-top:10px;gap:4px;color:#88948f;font-size:13px;align-items:center}
+.days button,.days span{height:38px;display:grid;place-items:center}
+.days button{color:var(--accent);border-radius:10px;background:var(--soft);position:relative}
+.days [aria-pressed=true]{background:var(--accent);color:white}
+.days .top:after{content:"";width:5px;height:5px;background:currentColor;border-radius:50%;position:absolute;bottom:3px}
+.timeline{padding:20px}
+.stop{display:grid;grid-template-columns:94px 1fr;gap:12px}
+.stop time{font-size:13px;font-weight:600}
+.stop time b{font-size:21px;display:block}
+.stop article{position:relative;border-left:2px solid var(--soft);padding:0 0 24px 21px}
+.stop:last-child article{padding-bottom:0;border-color:transparent}
+.stop article:before{content:"";position:absolute;left:-8px;top:3px;width:12px;height:12px;border-radius:50%;border:1px solid var(--accent);background:white}
+.stop article.top:before{background:var(--accent);box-shadow:0 0 0 4px var(--soft)}
+.top .status{color:var(--accent)}
+/* カスタム例では候補の横移動・参加者・投票操作をまとめて描く。 */
+#frame.custom #banner{background:#192037}
+.custom #dinner{display:none}
+.custom #editor{background:#252f4c;color:white;border:0}
+.custom #editor .required{color:white}
+.custom select{color:#192037}
+.deck{background:#192037;color:white;padding:20px 0 16px}
+.deck>.line{padding:0 18px 12px;font-size:14px;font-weight:600}
+.deck button.arrow{display:grid;place-items:center;color:white;width:36px;height:36px;border:1px solid #ffffff66;border-radius:50%;font-size:22px}
+.deck button:disabled{opacity:.4;cursor:default}
+#tickets{display:flex;gap:12px;align-items:flex-start;overflow:auto;padding:0 18px 12px;scroll-padding:18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#78809a transparent}
+.ticket{flex:0 0 min(300px,92%);min-width:0;scroll-snap-align:start;border-radius:22px;background:white;color:#192037;overflow:hidden}
+.ticket header{margin:0;padding:18px;background:#e2e5ff;font-size:14px;font-weight:600}
+.ticket.top header{background:#bdf6cf}
+.ticket header b{display:block;margin-top:14px;font-size:22px;letter-spacing:-.4px}
+.ticketBody{padding:16px;overflow-wrap:anywhere}
+.faces{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 16px}
+.faces span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-weight:600}
+.ticket .choices{border-top:1px solid #dedfeb;padding-top:16px;gap:4px}
+.ticket .vote{display:flex;flex:1;border:0;border-radius:32px;min-height:44px;min-width:0}
+.ticket .vote[aria-pressed=false]{background:#edf0f6;color:#192037}
+.ticket .vote[aria-pressed=true]{background:var(--accent);color:white}
+.ticket .vote:not(.icons) svg{display:none}
+@container(max-width:600px){
+ #banner{padding:16px;min-height:86px}#dinner{width:28%;right:0}#best{font-size:18px;max-width:77%}
+ th,td{font-size:13px;padding:7px 4px}th:first-child{width:23%;padding-left:10px}
+ th:last-child,td:last-child{padding-right:8px}
+ .avatar,td .vote:not(.icons) svg{display:none}
+ .vote{font-size:12px;min-height:44px;padding:4px 2px}
+ .required{font-size:10px}em,tfoot td,tfoot em{font-size:11px}
+ #editor,.timeline,.candidates{padding:12px}.candidate{padding:12px}
+ .long{display:none}.short{display:inline}
+ .stop{grid-template-columns:74px minmax(0,1fr);gap:10px}.stop article{padding-left:13px}
+ .choices{gap:5px}.counts{font-size:12px}.month{padding:12px 10px 0}
+}
+@media(max-width:1210px){
+ .toolbar .switch button{padding-inline:9px;gap:5px}
+ .device span{display:none}
+}
+@media(max-width:1080px){
+ .workspace{gap:16px;grid-template-columns:minmax(0,1fr) 290px}
+}
+@media(min-width:901px) and (max-width:1020px), (max-width:740px){
+ .toolbar .switch button{flex-direction:column;gap:3px;font-size:12px}
+}
+@media(max-width:900px){
+ main{max-width:760px;padding:16px}
+ .workspace{grid-template-columns:1fr}
+ #jump{display:flex}#back{display:block;text-align:center;margin:16px auto 0}
+ .toolbar .switch{flex:1}.toolbar .switch button{flex:1}
+ #colors{justify-content:flex-start;gap:17px}
+}
+@media(max-width:640px){
+ main{padding:14px 10px}.logo{font-size:16px;gap:6px}.logo svg{width:30px;height:30px}
+ .actions{gap:12px}#reset{padding:7px}#reset span,.device{display:none}
+ header{margin:18px 0}header p{font-size:13px}
+ .toolbar{gap:6px;margin-bottom:10px}.toolbar .switch button{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px}
+ #jump{padding:9px}#jump span{display:none}
+ .toolbar .switch{min-width:0;display:grid;grid-template-columns: .8fr 1fr 1.45fr 1.65fr 1.65fr}
+ .toolbar .switch button span{text-wrap:balance}
+ .toolbar .switch button{min-width:0;font-size:10px;overflow-wrap:anywhere;padding-inline:0}
+ .toolbar .switch button span{white-space:normal;line-height:1.3}
+ .panel{border-radius:15px}
+ #frame.phone{border:none;max-width:none;border-radius:15px}.phone .panel{max-height:none;border-radius:15px}.phone:after{display:none}
+}
+</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+ <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+</svg>
+<main>
+<nav><div class="logo"><svg aria-hidden="true"><use href="#calendar"/></svg>Group Date Poll</div>
+<div class="actions"><a id="language" href="?lang=ja" lang="ja">日本語</a>
+<button id="reset" aria-label="Reset" data-aria-ja="リセット"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg><span data-ja="リセット">Reset</span></button></div></nav>
+<header>
+<h1 data-ja="出欠を集めて日程を決める">Choose a date from group votes</h1>
+<p class="purpose" data-ja="Flutterアプリに日程調整の投票欄を追加できます。参加できる人数と、必須参加者の回答をもとに候補日を並べます。">Collect availability in a Flutter app and rank dates by turnout and the responses of required guests.</p>
+<h2 class="use-case" data-ja="使用例　チームの食事会を開く日を選ぶ">Example · Schedule a team dinner</h2>
+<p data-ja="出欠を変えると、おすすめの日時が変わります。表示形式や配色を試して、Flutter のコードをコピーできます。">Change a vote to see the best date update. Try different layouts and styles, then copy the Flutter code.</p>
+</header>
+<div class="workspace">
+<section class="preview">
+<div id="preview" class="toolbar">
+<div id="layout" class="switch" role="group" aria-label="Layout" data-aria-ja="表示形式">
+<button data-value="table"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg><span data-ja="表">Table</span></button>
+<button data-value="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/></svg><span data-ja="カード">Cards</span></button>
+<button data-value="calendar"><svg aria-hidden="true"><use href="#calendar"/></svg><span data-ja="カレンダー">Calendar</span></button>
+<button data-value="timeline"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><path d="M5 9v6m7-9h9m-9 12h9"/></svg><span data-ja="タイムライン">Timeline</span></button>
+<button data-value="custom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 6-10 6L2 8zm-10 11 10 6 10-6M2 17l10 6 10-6"/></svg><span data-ja="フルカスタム">Full custom</span></button>
+</div>
+<button id="phone" class="device" aria-pressed="false" aria-label="Phone preview" data-aria-ja="スマホ表示"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span data-ja="スマホ表示">Phone preview</span></button>
+<a id="jump" href="#customize" aria-label="Customize" data-aria-ja="カスタマイズ"><svg aria-hidden="true"><use href="#settings"/></svg><span data-ja="設定">Style</span></a>
+</div>
+<div id="frame"><div class="panel">
+<div id="banner" role="status"><div class="caption"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z"/></svg><span id="state"></span></div><strong id="best"></strong>
+<svg id="dinner" viewBox="0 0 220 130" aria-hidden="true">
+ <g transform="rotate(12 115 66)">
+ <rect x="42" y="0" width="142" height="134" rx="8" fill="#ffffff" opacity=".1"/>
+ <circle cx="113" cy="66" r="55" fill="#10271d" opacity=".25"/>
+ <circle cx="110" cy="62" r="54" fill="#fcf6df"/><circle cx="110" cy="62" r="44" fill="#ede6cd"/>
+ <circle cx="110" cy="63" r="40" fill="#fffbec"/>
+ <path fill="#629356" d="M87 63Q63 48 87 39Q85 23 105 33Q118 18 125 38Q145 30 142 56Q130 70 117 65L109 87Q85 104 84 79Q67 80 87 63"/>
+ <path fill="#acd573" d="M81 50Q99 38 111 62Q93 69 81 50M115 61Q112 40 133 41Q131 59 115 61M90 80Q107 60 113 72Q106 90 90 80"/>
+ <g fill="#eb7655"><circle cx="94" cy="42" r="8"/><circle cx="85" cy="68" r="7"/><circle cx="128" cy="53" r="7"/></g>
+ <g transform="rotate(-34 120 77)"><rect x="97" y="63" width="47" height="27" rx="10" fill="#e99a45"/><path stroke="#ffdc8c" stroke-width="4" d="M108 67v17m11-17v17m11-17v17"/></g>
+ <path stroke="#f6e6b9" stroke-width="4" d="M39 25v24q6 9 12 0V25M45 25v75m134 0V25q-9 9-8 35h8"/>
+ </g>
+ <path fill="#ffe486" d="m20 29 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM199 82l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+</svg></div>
+<div id="poll"></div></div></div>
+<div class="line tryrow"><button id="try" data-ja="Lia の金曜の参加・欠席を切り替える">Toggle Lia’s Friday attendance</button></div>
+<p class="note" data-ja="必須参加者が全員参加できる日時から、参加人数が多い順に選びます。同数なら未定の人数で比べ、同率の候補はすべて表示します。">Required guests must confirm. More Yes votes win, then more Maybe votes. Ties stay visible.</p>
+</section>
+<aside class="panel" id="customize">
+<h2><svg aria-hidden="true"><use href="#settings"/></svg><span data-ja="カスタマイズ">Customize</span></h2>
+<div class="setting"><div class="line"><span data-ja="テーマカラー">Theme color</span><code id="colorApi">PollTheme</code></div><div id="colors" role="group" aria-label="Theme color" data-aria-ja="テーマカラー"></div></div>
+<div class="setting"><div class="line"><span data-ja="投票ボタン">Vote buttons</span><code id="buttonApi">voteBuilder</code></div>
+<div class="switch" id="style" role="group" aria-label="Vote buttons" data-aria-ja="投票ボタン"><button data-value="label" data-ja="標準">Labels</button><button data-value="icons" data-ja="アイコン">Icons</button><button data-value="symbols">○ △ ×</button></div></div>
+<div class="setting"><div class="line"><span data-ja="回答ラベル">Vote labels</span><code>PollLabels</code></div>
+<div id="labels"><input maxlength="12"><input maxlength="12"><input maxlength="12"></div></div>
+<div class="setting"><div class="line"><label for="voter" data-ja="アプリで投票する人">App voter</label><code>voterId</code></div><select id="voter"></select>
+<p class="help" id="hint"></p></div>
+<div class="dx"><b>Flutter · main.dart</b><code id="api"></code><p id="explain" class="help"></p>
+<button type="button" id="copySource"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></svg><span data-ja="コードをコピー">Copy code</span></button>
+<span id="copyStatus" role="status"></span>
+<button id="viewSource" data-ja="生成したコードを見る">View generated code</button>
+<a id="back" href="#preview" data-ja="プレビューに戻る">Back to preview</a></div>
+<dialog id="sourceDialog" aria-labelledby="file">
+<div class="line"><b id="file">main.dart</b><div class="dialogActions">
+<button id="copyDialog" data-ja="コピー">Copy</button>
+<button id="closeDialog" data-ja="閉じる">Close</button></div></div>
+<span id="dialogStatus" role="status"></span>
+<textarea rows="14" id="code" readonly spellcheck="false" aria-label="Generated Flutter code" data-aria-ja="生成したFlutterコード"></textarea></dialog>
+</aside></div>
+<footer data-ja="HTML によるプレビューです。Flutter の実際の描画とは細部が異なります。集計はブラウザ内で Dart を使って実行し、データの送信や保存は行いません。">HTML preview. Flutter renders details differently. The Dart ranking engine runs in your browser. No data is sent or saved.</footer>
+</main>
+<script>
+const japanese=(new URLSearchParams(location.search).get('lang')||navigator.language||'en').startsWith('ja');
+const localize=(en,ja)=>japanese?ja:en;
+const el=id=>document.getElementById(id);
+if(japanese){
+ document.documentElement.lang='ja';
+ for(const node of document.querySelectorAll('[data-ja]'))node.textContent=node.dataset.ja;
+ for(const node of document.querySelectorAll('[data-aria-ja]'))node.setAttribute('aria-label',node.dataset.ariaJa);
+ const link=el('language');
+ link.href='?lang=en';link.lang='en';link.textContent='English';
+}
+</script>
 <!-- SDK-LICENSE -->
 <script>function registerDemo(callback){window.rankDates=callback}</script>
 <script>/* DART-SOLVER */</script>
 <script>
-const guests=['Lia','Sam','Noah','Maya','Kai','Emi'], slots=['fri','sat','sun'], dates=['Fri, Jan 8 · 18:00','Sat, Jan 9 · 19:00','Sun, Jan 10 · 17:00'];
-const order=['','yes','maybe','no'], names=['No reply','Yes','Maybe','No'], icons=['–','✓','?','×'], grid=document.getElementById('grid');
-let ballots;
-function render(){
- const required=guests.filter((g,i)=>grid.rows[i].querySelector('input').checked);
- if(window.pollCodeReady)pollSource();
- const {best,results}=JSON.parse(rankDates(JSON.stringify({guests,slots,required,ballots})));
- document.getElementById('state').textContent=['Waiting for a match','Best time','Tied for first'][Math.min(2,best.length)];
- document.getElementById('best').textContent=best.map(s=>dates[slots.indexOf(s)]).join('  /  ') || 'No confirmed time yet';
- slots.forEach((s,j)=>{
-   const [yes,maybe,no,missing,veto,pending]=results[s], cell=document.querySelector('tfoot tr').cells[j+1];
-   cell.textContent=yes+' yes · '+maybe+' maybe';
-   const detail=document.createElement('em');
-   detail.textContent=veto.length?'Unavailable · '+veto.join(', '):pending.length?'Waiting · '+pending.join(', '):best.includes(s)?'Recommended':!yes?'No confirmations':missing+' unanswered';
-   cell.append(detail);
-   document.querySelectorAll('tr').forEach(tr=>tr.cells[j+1].classList.toggle('winner',best.includes(s)));
-   guests.forEach((g,i)=>{
-    const vote=ballots[g][s]||'', k=order.indexOf(vote), b=grid.rows[i].cells[j+1].firstChild;
-    b.className=vote||'blank';b.innerHTML='<span>'+icons[k]+' &nbsp;</span>'+names[k];
-    b.setAttribute('aria-label',g+', '+dates[j]+', '+names[k]+'. Change to '+names[(k+1)%4]);
-   });
+const guests=['Lia','Sam','Noah','Maya','Kai','Emi'], slots=['fri','sat','sun'];
+const days=localize(['Fri, Jan 8','Sat, Jan 9','Sun, Jan 10'],['1月8日（金）','1月9日（土）','1月10日（日）']);
+const times=['18:00','19:00','17:00'];
+const dates=days.map((d,i)=>d+localize(' · ','')+times[i]);
+const order=['','yes','maybe','no'], defaults=localize(['Yes','Maybe','No'],['参加','未定','欠席']);
+const icons=['<path d="M5 12h14"/>','<use href="#check"/>','<path d="M7 8a5 5 0 1 1 8 4q-3 2-3 4m0 4v.1"/>','<path d="m6 6 12 12M6 18 18 6"/>'];
+const colors=['#116450','#2759ae','#6745a5','#a83763','#a4471f','#324052'];
+const colorNames=localize(['Forest','Ocean','Violet','Berry','Terracotta','Slate'],['フォレスト','オーシャン','バイオレット','ベリー','テラコッタ','スレート']);
+const avatars=['#e2dbfb','#ffe6c7','#cfe7fc','#fbdde2','#cff1dd','#ffeeba'];
+const fields=[...el('labels').children];
+let ballots,required,layout,style,accent,day,names;
+const escapeHTML=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+function voteButton(g,j,k,cycle=false){
+ const current=order.indexOf(ballots[g][slots[j]]||''), selected=current===k;
+ const next=cycle?(k+1)%4:selected?0:k;
+ const label=g+', '+dates[j]+', '+names[k]+localize('. Change to ','。次の回答　')+names[next];
+ const icon=`<svg aria-hidden="true" viewBox="0 0 24 24">${icons[k]}</svg>`;
+ const content=style==='icons'?icon:style==='symbols'?['–','○','△','×'][k]:icon+escapeHTML(names[k]);
+ return `<button id="vote-${g}-${j}-${cycle?'cycle':k}" class="vote ${order[k]||'blank'} ${style}"
+   data-guest="${g}" data-slot="${j}" data-next="${next}" ${cycle?'':'aria-pressed="'+selected+'"'}
+   aria-label="${escapeHTML(label)}" title="${escapeHTML(names[k])}">${content}</button>`;
+}
+function requireGuest(g){
+ return `<label class="required"><input id="require-${g}" type="checkbox" data-required="${g}"
+   aria-label="${localize('Require ','必須参加者に指定　')+g}" ${required.has(g)?'checked':''}>${localize('Required','必須')}</label>`;
+}
+function status(t){
+ const [yes,,,missing,veto,pending]=t.counts;
+ if(veto.length)return localize('Unavailable · ','欠席　')+veto.join(', ');
+ if(pending.length)return localize('Waiting · ','確認待ち　')+pending.join(', ');
+ if(t.top)return '★ '+localize('Recommended','おすすめ');
+ return yes?missing+localize(' unanswered','人未回答'):localize('No confirmations','参加者なし');
+}
+function counts(t,n){
+ return t.counts.slice(0,n).map((x,i)=>escapeHTML(names[(i+1)%4])+' '+x).join(' · ');
+}
+function dayLabel(j){
+ const compact=localize(['Fri 1/8','Sat 1/9','Sun 1/10'],['1/8(金)','1/9(土)','1/10(日)']);
+ return '<span class="long">'+days[j]+'</span><span class="short">'+compact[j]+'</span>';
+}
+function table(entries){
+ const columns=(tag,content)=>entries.map(t=>`<${tag} class="${t.top?'winner':''}">${content(t)}</${tag}>`).join('');
+ return `<table aria-label="${localize('Votes for team dinner','食事会の出欠表')}">
+ <thead><tr><th>${localize('Guests','参加者')}<em>${localize('6 people','6人')}</em></th>
+ ${columns('th',t=>dayLabel(t.j)+'<em>'+times[t.j]+'</em>')}</tr></thead>
+ <tbody>${guests.map((g,i)=>`<tr><th scope="row"><div class="guest"><span class="avatar" aria-hidden="true" style="background:${avatars[i]}">${g[0]}</span><div>${g}${requireGuest(g)}</div></div></th>
+ ${columns('td',t=>voteButton(g,t.j,order.indexOf(ballots[g][t.slot]||''),true))}</tr>`).join('')}</tbody>
+ <tfoot><tr><th>${localize('Results','集計')}</th>${columns('td',t=>counts(t,2)+'<em>'+status(t)+'</em>')}</tr></tfoot></table>`;
+}
+function choices(t){
+ return `<div class="choices">${[1,2,3].map(k=>voteButton(el('voter').value,t.j,k)).join('')}</div>`;
+}
+function card(t){
+ return `<article class="candidate ${t.top?'winner':''}">
+ <div class="line"><b>${dates[t.j]}</b><span class="status">${status(t)}</span></div>
+ <div class="meter"><div style="width:${100*t.counts[0]/guests.length}%"></div></div>
+ <div class="counts">${counts(t,4)}</div>${choices(t)}</article>`;
+}
+function timeline(entries){
+ return `<div class="timeline">${entries.map(t=>`<div class="stop">
+ <time>${dayLabel(t.j)}<b>${times[t.j]}</b></time><article class="${t.top?'top':''}">
+ <div class="status">${status(t)}</div><div class="counts">${counts(t,3)}</div>
+ ${choices(t)}</article></div>`).join('')}</div>`;
+}
+function tickets(entries){
+ const cards=entries.map(t=>{
+  const attending=guests.filter(g=>ballots[g][t.slot]==='yes');
+  const faces=attending.map(g=>`<span title="${g}" aria-label="${g}" style="background:${['#ffcd95','#c6beff','#9cdef8'][guests.indexOf(g)%3]}">${g[0]}</span>`).join('');
+  return `<article class="ticket ${t.top?'top':''}">
+   <header>${status(t)}<b>${dates[t.j]}</b></header>
+   <div class="ticketBody"><b>${escapeHTML(names[1])}　${attending.length} / ${guests.length}</b>
+   <div class="faces">${faces}</div>${choices(t)}</div></article>`;
  });
+ return `<div class="deck"><div class="line">${localize('Dinner tickets','参加チケット')}
+ <div class="line"><button id="prev" class="arrow" data-step="-1" aria-label="${localize('Previous date','前の候補')}">‹</button>
+ <button id="next" class="arrow" data-step="1" aria-label="${localize('Next date','次の候補')}">›</button></div></div>
+ <div id="tickets">${cards.join('')}</div></div>`;
 }
+function updateArrows(){
+ const row=el('tickets');
+ if(!row)return;
+ el('prev').disabled=row.scrollLeft<1;
+ el('next').disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-1;
+}
+new ResizeObserver(updateArrows).observe(el('frame'));
+function calendar(entries){
+ // All dates are in January 2027. Enable only the proposed dates.
+ const weekdays=localize(['Su','Mo','Tu','We','Th','Fr','Sa'],[...'日月火水木金土']);
+ const cells=Array.from({length:31},(_,i)=>{
+  const t=entries[i-7];
+  return t?`<button id="day-${i+1}" data-day="${t.j}" aria-pressed="${day===t.j}" class="${t.top?'top':''}">${i+1}</button>`
+    :`<span>${i+1}</span>`;
+ });
+ return `<div class="month"><b>${localize('January 2027','2027年1月')}</b><div class="days">
+ ${weekdays.map(w=>'<b>'+w+'</b>').join('')}<div style="grid-column:span 5"></div>${cells.join('')}</div></div>
+ <div class="candidates">${card(entries[day])}</div>`;
+}
+function render(){
+ const focus=document.activeElement.id;
+ const scroll=el('tickets')?.scrollLeft||0;
+ el('frame').classList.toggle('custom',layout==='custom');
+ el('colorApi').textContent=layout==='custom'?'Color':'PollTheme';
+ el('buttonApi').textContent=layout==='custom'?'entry.onChanged':'voteBuilder';
+ names=[localize('No reply','未回答'),...fields.map((f,i)=>f.value.trim()||defaults[i])];
+ const {best,results}=JSON.parse(rankDates(JSON.stringify({guests,slots,required:[...required],ballots})));
+ const entries=slots.map((slot,j)=>({slot,j,top:best.includes(slot),counts:results[slot]}));
+ el('state').textContent=[localize('Waiting for a match','調整中'),localize('Best time','おすすめの日時'),localize('Tied for first','同率1位')][Math.min(2,best.length)];
+ el('best').textContent=best.map(s=>dates[slots.indexOf(s)]).join('  /  ') || localize('No confirmed time yet','条件に合う日時がありません');
+ el('frame').style.setProperty('--accent',accent);
+ for(const [group,value] of [['layout',layout],['style',style],['colors',accent]]){
+  for(const button of el(group).children)button.setAttribute('aria-pressed',button.dataset.value===value);
+ }
+ const voter=el('voter').value;
+ const editor=`<div class="line" id="editor"><label>${localize('Voting as','回答者')}<select id="guest">${guests.map(g=>`<option ${g===voter?'selected':''}>${g}</option>`).join('')}</select></label>${requireGuest(voter)}</div>`;
+ el('poll').innerHTML=layout==='table'?table(entries):editor+(layout==='calendar'?calendar(entries):
+   layout==='timeline'?timeline(entries):layout==='custom'?tickets(entries):'<div class="candidates">'+entries.map(card).join('')+'</div>');
+ if(layout==='custom'){
+  const row=el('tickets');
+  row.onscroll=updateArrows;
+  row.scrollLeft=scroll;
+  updateArrows();
+ }
+ if(focus && document.activeElement.id!==focus)el(focus)?.focus({preventScroll:true});
+ el('hint').textContent=layout==='table'?localize('Try every guest’s votes here. The Flutter table scrolls horizontally and edits only the selected guest.','表では全員の回答を変更できます。Flutter の表は横スクロール式で、選んだ人だけが投票できます。'):
+   localize('Tap a selected vote again to clear it.','選んだ回答をもう一度押すと取り消せます。');
+ el('api').textContent=layout==='custom'?'builder · entry.onChanged':layout==='timeline'?'builder · PollEntry':'PollLayout.'+layout;
+ el('explain').textContent={
+  table:localize('Try Full custom to build your own layout and vote buttons.','「フルカスタム」では、画面の配置から投票ボタンまで自作した例を試せます。'),
+  calendar:localize('Set PollSlot.date for each option. Use cardBuilder to design the selected day’s cards.','各候補に PollSlot.date を指定。選択日のカードは cardBuilder で変更できます。'),
+  cards:localize('Replace individual cards with cardBuilder or use builder for an entirely custom view.','cardBuilder でカード単位、builder で全体のデザインを変更できます。'),
+  custom:localize('Swipe through tickets. The layout, guest avatars and vote buttons use builder, selected and onChanged.','横にスワイプして候補を比較。配置も参加者の表示も投票ボタンも自作し、選択状態と更新処理だけを利用します。'),
+  timeline:localize('Custom layout using PollEntry. Reuse controls or create your own with onChanged.','PollEntry を並べた独自 UI です。controls で投票ボタンを再利用し、onChanged で独自の操作も作れます。')
+ }[layout];
+ pollSource();
+}
+el('poll').onclick=event=>{
+ const button=event.target.closest('button');
+ if(!button)return;
+ const data=button.dataset;
+ if(data.step){
+  const row=el('tickets');
+  row.scrollLeft+=Number(data.step)*(row.children[1].offsetLeft-row.children[0].offsetLeft);
+  return;
+ }
+ if(data.day!==undefined)day=Number(data.day);
+ else{
+  const row=ballots[data.guest],slot=slots[data.slot],vote=order[data.next];
+  if(vote)row[slot]=vote;else delete row[slot];
+ }
+ render();
+};
+el('poll').onchange=event=>{
+ const g=event.target.dataset.required;
+ if(g)event.target.checked?required.add(g):required.delete(g);
+ else el('voter').value=event.target.value;
+ render();
+};
+el('colors').innerHTML=colors.map((c,i)=>`<button data-value="${c}" style="--color:${c}" aria-label="${colorNames[i]}" title="${colorNames[i]}"><svg aria-hidden="true"><use href="#check"/></svg></button>`).join('');
+for(const group of ['layout','style','colors']){
+ for(const b of el(group).children)b.onclick=()=>{
+  if(group==='layout')layout=b.dataset.value;
+  if(group==='style')style=b.dataset.value;
+  if(group==='colors')accent=b.dataset.value;
+  render();
+ };
+}
+el('voter').replaceChildren(...guests.map(g=>new Option(g,g)));
+el('voter').onchange=render;
+fields.forEach((f,i)=>{
+ f.setAttribute('aria-label',defaults[i]+localize(' label','のラベル'));
+ f.placeholder=defaults[i];
+ f.oninput=render;
+});
+function phone(active){
+ el('phone').setAttribute('aria-pressed',active);
+ el('frame').classList.toggle('phone',active);
+}
+el('phone').onclick=()=>phone(!el('frame').classList.contains('phone'));
+el('try').onclick=()=>{ballots.Lia.fri=ballots.Lia.fri==='yes'?'no':'yes';render()};
 function reset(){
- ballots={};grid.replaceChildren();
+ ballots={};
  guests.forEach((g,i)=>{
-  ballots[g]={};const tr=grid.insertRow(),h=document.createElement('th');h.scope='row';h.innerHTML=g+'<label><input type="checkbox" aria-label="Require '+g+'">Required</label>';tr.append(h);
-  const input=h.querySelector('input');input.checked=i===0;input.onchange=render;
+  ballots[g]={};
   slots.forEach((s,j)=>{
-   const v=order[[[3,1,2],[1,1,1],[1,2,1],[1,1,3],[1,0,1],[2,3,0]][i][j]];if(v)ballots[g][s]=v;
-   const b=document.createElement('button');tr.insertCell().append(b);
-   b.onclick=()=>{const next=order[(order.indexOf(ballots[g][s]||'')+1)%4];if(next)ballots[g][s]=next;else delete ballots[g][s];render()};
-  })
- });render()
+   const v=order[[[3,1,2],[1,1,1],[1,2,1],[1,1,3],[1,0,1],[2,3,0]][i][j]];
+   if(v)ballots[g][s]=v;
+  });
+ });
+ required=new Set(['Lia']);
+ layout='table';style='label';accent=colors[0];day=0;
+ el('voter').value='Lia';
+ fields.forEach((f,i)=>f.value=defaults[i]);
+ phone(false);
+ render();
 }
-document.getElementById('reset').onclick=reset;reset()
-</script><script>
-const sourceArea=document.getElementById('code'),copyStatus=document.getElementById('copyStatus');
-function showSource(text){
- sourceArea.value=text;
- document.getElementById('copySource').disabled=!text;
- copyStatus.textContent='';
-}
-document.getElementById('copySource').onclick=async()=>{
- const value=sourceArea.value;
- try{await navigator.clipboard.writeText(value);copyStatus.textContent='Copied to clipboard.'}
+const sourceArea=el('code'),copyStatus=el('copyStatus');
+const dialog=el('sourceDialog');
+el('viewSource').onclick=()=>dialog.showModal();
+el('closeDialog').onclick=()=>dialog.close();
+el('copyDialog').onclick=el('copySource').onclick=async()=>{
+ const status=dialog.open?el('dialogStatus'):copyStatus;
+ try{await navigator.clipboard.writeText(sourceArea.value);status.textContent=localize('Copied to clipboard.','コピーしました')}
  catch{
-  document.querySelector('.dx details').open=true;sourceArea.focus();sourceArea.select();
-  copyStatus.textContent='Code selected. Press Ctrl+C or ⌘C to copy.';
+  if(!dialog.open)dialog.showModal();
+  sourceArea.focus();sourceArea.select();
+  status.textContent=el('dialogStatus').textContent=localize('Code selected. Press Ctrl+C or ⌘C to copy.','選択しました。Ctrl / ⌘ + C でコピー');
  }
 };
 function dartString(s){return JSON.stringify(s).replaceAll('$',()=>String.fromCharCode(92)+'$').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')}
+const examples=/* EXAMPLES */;
+function layoutSource(){
+ if(layout==='custom')return `builder: (context, entries) => dinnerTickets(
+          entries, poll, accent, labels, style: '${style}',
+        ),`;
+ if(layout==='timeline'){
+  const map=values=>slots.map((s,i)=>"'"+s+"': "+dartString(values[i])).join(', ');
+  return `builder: (context, entries) => dinnerTimeline(
+          entries, labels, accent,
+          const {${map(days)}},
+          const {${map(times)}},
+        ),`;
+ }
+ return 'layout: PollLayout.'+layout+',';
+}
 function pollSource(){
- const layout=document.getElementById('layout').value;
- const gs=guests.map((g,i)=>"Guest('"+g+"', '"+g+"', essential: "+grid.rows[i].querySelector('input').checked+")");
+ const gs=guests.map(g=>"Guest('"+g+"', '"+g+"', essential: "+required.has(g)+")");
  const slotsCode=slots.map((s,i)=>"PollSlot('"+s+"', "+dartString(dates[i])+", date: DateTime(2027, 1, "+(8+i)+"))");
  const votes=guests.map(g=>"'"+g+"': {"+Object.entries(ballots[g]).map(([s,v])=>"'"+s+"': Vote."+v).join(', ')+"}");
- showSource(`// Keep compatibility with Flutter 3.24.
+ const customVote=layout==='custom'||style==='label'?'':`
+        voteBuilder: (context, tally, vote, selected, toggle) => IconButton(
+          tooltip: {Vote.yes: labels.yes, Vote.maybe: labels.maybe, Vote.no: labels.no}[vote],
+          isSelected: selected,
+          onPressed: toggle,
+          style: IconButton.styleFrom(
+            backgroundColor: selected ? colors[vote] : null,
+            foregroundColor: selected ? Colors.white : null,
+          ),
+          icon: ${style==='icons'?'Icon(const {Vote.yes: Icons.check, Vote.maybe: Icons.question_mark, Vote.no: Icons.close}[vote])':"Text(const {Vote.yes: '○', Vote.maybe: '△', Vote.no: '×'}[vote]!)"},
+        ),`;
+ copyStatus.textContent=el('dialogStatus').textContent='';
+ sourceArea.value=`// ${localize('Keep compatibility with Flutter 3.24.','Flutter 3.24でも使えるようにしています。')}
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:group_date_poll/group_date_poll.dart';
 
 void main() {
+  const accent = Color(0xff${accent.slice(1)});
+  ${layout==='custom'?'':'const colors = {Vote.yes: accent, Vote.maybe: Color(0xff885907), Vote.no: Color(0xffa44440)};'}
+  const labels = PollLabels(
+    yes: ${dartString(names[1])}, maybe: ${dartString(names[2])}, no: ${dartString(names[3])},${japanese?`
+    best: 'おすすめ', waiting: '確認待ち', blocked: '参加不可',
+    unanswered: '未回答', clear: 'もう一度押して取り消す',`:''}
+  );
   var poll = DatePoll(
     guests: const [
       ${gs.join(',\n      ')},
@@ -103,16 +541,31 @@ void main() {
       ${votes.join(',\n      ')},
     },
   );
-  runApp(MaterialApp(home: Scaffold(body: SafeArea(
-    child: SingleChildScrollView(child: StatefulBuilder(
+  runApp(MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(colorSchemeSeed: accent),
+    home: Scaffold(body: SafeArea(
+      child: SingleChildScrollView(child: StatefulBuilder(
       builder: (context, update) => GroupDatePoll(
-        poll: poll, voterId: 'Lia',
-        layout: PollLayout.${layout},
+        poll: poll, voterId: '${el('voter').value}',
+        labels: labels,${layout==='custom'?'':`
+        theme: const PollTheme(colors: colors, icons: {
+          Vote.yes: Icons.check, Vote.maybe: Icons.question_mark, Vote.no: Icons.close,
+        }),`}${customVote}
+        ${layoutSource()}
         onChanged: (next) => update(() => poll = next),
       ),
     )),
   ))));
-}`);
+}`;
+ if(layout==='custom'||layout==='timeline'){
+  sourceArea.value+='\n\n'+examples[layout==='custom'?'tickets':'timeline'];
+ }
 }
-document.getElementById('layout').onchange=pollSource;
-pollSource();window.pollCodeReady=true;</script></body></html>
+el('reset').onclick=reset;
+reset();
+const initial=new URLSearchParams(location.search).get('layout');
+for(const button of el('layout').children){
+ if(button.dataset.value===initial)button.click();
+}
+</script></body></html>

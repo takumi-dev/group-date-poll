@@ -5,7 +5,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  shared_preferences: ^2.5.3
   group_date_poll:
     path: ..
 flutter:
   uses-material-design: true
+  assets:
+    - assets/pasta.png
+    - assets/guests.png
+    - assets/lake.png

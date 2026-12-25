@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 /// Run from the package root with the Dart SDK bundled with Flutter.
@@ -19,9 +20,17 @@ Future<void> main() async {
       throw StateError('${build.stdout}\n${build.stderr}');
     final license =
         File.fromUri(File(dart).parent.parent.uri.resolve('LICENSE'));
+    // Embed the README examples so they can be copied offline.
+    final examples = <String, String>{};
+    for (final name in ['timeline', 'tickets']) {
+      final source = await File('example/lib/$name.dart').readAsString();
+      examples[name] = source.substring(source.indexOf('///'));
+    }
     final html = (await File('tool/demo.html').readAsString())
         .replaceFirst('<!-- SDK-LICENSE -->',
             '<!--\n${await license.readAsString()}\n-->')
+        .replaceFirst(
+            '/* EXAMPLES */', jsonEncode(examples).replaceAll('<', r'\u003c'))
         .replaceFirst('/* DART-SOLVER */', await code.readAsString());
     await Directory('docs').create(recursive: true);
     await File('docs/index.html').writeAsString(html);

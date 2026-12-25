@@ -1,6 +1,6 @@
 # Pick the smallest integration
 
-[Open the playground](https://takumi-dev.github.io/group-date-poll/), change votes and required guests, select a Flutter layout, then use **Copy code**. Paste it into `lib/main.dart` after adding the package. The HTML preview is a shared voting table. The generated app edits only Lia’s ballot. Change `voterId` to the signed-in guest's ID. [Runnable calendar source](../example/lib/playground.dart).
+[Open the playground](https://takumi-dev.github.io/group-date-poll/), change votes and required guests, then switch layouts. **Phone preview** shows the same data at 375 px on desktop. Use **Copy code** to paste the current layout, styling, labels and ballots into `lib/main.dart` after adding the package. The preview uses HTML. Its table lets you try every guest’s votes. The Flutter table scrolls horizontally and edits only the active guest. Set `voterId` to the signed-in guest's ID. [Runnable calendar source](../example/lib/playground.dart).
 
 | Need | Public API |
 | --- | --- |
@@ -10,6 +10,9 @@
 | Group candidates by day | `PollLayout.calendar` with `PollSlot.date` for every candidate. Use the viewer's civil date, never parse a localized label. |
 | Listen to one vote | `onVoteChanged` receives a `VoteChange` record after `onChanged`. A null vote clears the entry. |
 | Change chip appearance | `PollTheme.colors`, `icons` and `padding` or replace each control with `voteBuilder` |
+| Customize response text | `PollLabels` |
+| Replace each candidate card | `cardBuilder` in cards or calendar mode, retaining day selection |
+| Replace the whole layout | `builder` receives all `PollEntry` objects in input order. Compare [Timeline](../example/lib/timeline.dart) with [Full custom](../example/lib/tickets.dart) in the demo. |
 | Rank confirmed dates | `DatePoll(ranking: (a, b) => a.no.compareTo(b.no), ...)` puts fewer declines first within a tier. Return zero for ties. |
 
 ### Replace just the vote buttons
@@ -36,6 +39,30 @@ GroupDatePoll(
 ```
 
 Implement `saveVote` in the host. For built-in chips try `theme: const PollTheme(colors: {Vote.yes: Colors.green}, icons: {Vote.yes: Icons.done})`. The regular Material theme follows light and dark mode. Test contrast when overriding colors. The default chip captions are localized with `PollLabels`. A custom builder owns accessibility text.
+
+### Build your own layout
+
+The `builder` parameter replaces the layout, including the hint. It takes precedence over `layout` and `cardBuilder`. Here each result uses a custom heading with the existing vote controls.
+
+```dart
+GroupDatePoll(
+  poll: poll,
+  voterId: 'sam',
+  onChanged: (next) => setState(() => poll = next),
+  builder: (context, entries) => Column(
+    children: [
+      for (final entry in entries)
+        ListTile(
+          leading: Icon(entry.isBest ? Icons.star : Icons.event),
+          title: Text(entry.tally.slot.label),
+          subtitle: entry.controls,
+        ),
+    ],
+  ),
+)
+```
+
+Use `cardBuilder: (context, entry) => ...` to customize just one candidate at a time. Both builders receive the same data. `entry.controls` respects `voteBuilder`. For custom inputs, read `entry.selected` and call `entry.onChanged?.call(Vote.yes)` to set the vote or `entry.onChanged?.call(null)` to clear it. Each edit triggers the same parent callbacks as the built-in controls. In results mode, `controls`, `selected` and `onChanged` are null.
 
 ### Stable semantics
 

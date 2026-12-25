@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 // Keep compatibility with Flutter 3.24, before material_ui was split out.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -78,6 +79,38 @@ typedef VoteChange = ({String guestId, String slotId, Vote? vote});
 typedef VoteBuilder = Widget Function(BuildContext context, Tally tally,
     Vote vote, bool selected, VoidCallback toggle);
 
+/// A candidate with the same ranking and editing behavior as the built-in UI.
+final class PollEntry {
+  const PollEntry._(this.tally, this.isBest, this.selected, this.onChanged,
+      this._buildControls);
+
+  /// Counts, required guests and candidate details.
+  final Tally tally;
+
+  /// True for every tied winner.
+  final bool isBest;
+
+  /// The active guest's vote, or null if unanswered or read-only.
+  final Vote? selected;
+
+  /// Set a vote directly or pass null to clear it. Null for read-only results.
+  final ValueChanged<Vote?>? onChanged;
+
+  final Widget Function()? _buildControls;
+
+  /// Standard toggles, including any [GroupDatePoll.voteBuilder] override.
+  /// Returns null for read-only results.
+  Widget? get controls => _buildControls?.call();
+}
+
+/// Replaces the whole presentation. Entries follow the input slot order.
+typedef PollBuilder = Widget Function(
+    BuildContext context, List<PollEntry> entries);
+
+/// Replaces a candidate card in the cards and calendar layouts.
+typedef PollCardBuilder = Widget Function(
+    BuildContext context, PollEntry entry);
+
 /// A controlled, non-scrolling list. Put large polls in a scrollable parent.
 class GroupDatePoll extends StatelessWidget {
   /// Supply both [voterId] and [onChanged] for editing, or omit both for results.
@@ -87,6 +120,8 @@ class GroupDatePoll extends StatelessWidget {
       this.voterId,
       this.layout = PollLayout.cards,
       this.theme = const PollTheme(),
+      this.builder,
+      this.cardBuilder,
       this.voteBuilder,
       this.onVoteChanged,
       this.onChanged,
@@ -97,6 +132,12 @@ class GroupDatePoll extends StatelessWidget {
 
   /// Per-response styles and card padding.
   final PollTheme theme;
+
+  /// Own the entire UI, including hints. Overrides [layout] and [cardBuilder].
+  final PollBuilder? builder;
+
+  /// Replace just the candidate cards, retaining calendar navigation if used.
+  final PollCardBuilder? cardBuilder;
 
   /// Optional replacement for a vote chip.
   final VoteBuilder? voteBuilder;
@@ -128,13 +169,15 @@ class GroupDatePoll extends StatelessWidget {
       Vote.no: labels.no
     };
     final colors = Theme.of(context).colorScheme;
+    // Use the same update and notification order for built-in and custom controls.
+    void change(Tally t, Vote? next) {
+      onChanged!(poll.withVote(id!, t.slot.id, next));
+      onVoteChanged?.call((guestId: id, slotId: t.slot.id, vote: next));
+    }
+
     Widget choice(Tally t, Vote v) {
       final selected = poll.ballots[id]?[t.slot.id] == v;
-      void toggle() {
-        final next = selected ? null : v;
-        onChanged!(poll.withVote(id!, t.slot.id, next));
-        onVoteChanged?.call((guestId: id, slotId: t.slot.id, vote: next));
-      }
+      void toggle() => change(t, selected ? null : v);
 
       final icon = theme.icons[v];
       final color = selected ? theme.colors[v] : null;
@@ -149,46 +192,118 @@ class GroupDatePoll extends StatelessWidget {
               selected: selected,
               avatar: icon == null ? null : Icon(icon, size: 18, color: ink),
               selectedColor: color,
+              // Avoid drawing the default check mark over a custom icon.
+              showCheckmark: icon == null ? null : false,
               checkmarkColor: ink,
               onSelected: (_) => toggle());
     }
 
-    Widget title(Tally t) =>
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(t.slot.label, style: Theme.of(context).textTheme.titleMedium),
-          if (top.contains(t))
-            Text(labels.best,
-                style: const TextStyle(fontWeight: FontWeight.bold)),
-          if (t.vetoes.isNotEmpty || t.pending.isNotEmpty)
-            Text(
-                '${t.vetoes.isNotEmpty ? labels.blocked : labels.waiting} · ${(t.vetoes.isNotEmpty ? t.vetoes : t.pending).map((g) => g.name).join(", ")}'),
+    Widget title(Tally t) {
+      final blocked = t.vetoes.isNotEmpty;
+      final guests = blocked ? t.vetoes : t.pending;
+      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(t.slot.label, style: Theme.of(context).textTheme.titleMedium),
+        if (top.contains(t) || guests.isNotEmpty)
+          Padding(
+              padding: const EdgeInsets.only(top: 3),
+              child: Row(children: [
+                Icon(
+                    top.contains(t)
+                        ? Icons.stars_rounded
+                        : blocked
+                            ? Icons.block_outlined
+                            : Icons.schedule,
+                    size: 15,
+                    color: top.contains(t)
+                        ? colors.primary
+                        : colors.onSurfaceVariant),
+                const SizedBox(width: 5),
+                Flexible(
+                    child: Text(
+                        top.contains(t)
+                            ? labels.best
+                            : '${blocked ? labels.blocked : labels.waiting} · ${guests.map((g) => g.name).join(", ")}',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: top.contains(t)
+                                ? colors.primary
+                                : colors.onSurfaceVariant,
+                            fontWeight: top.contains(t)
+                                ? FontWeight.bold
+                                : FontWeight.w500))),
+              ])),
+      ]);
+    }
+
+    // Wrap each label and its count together on narrow screens.
+    Widget counts(Tally t) => Wrap(spacing: 12, runSpacing: 4, children: [
+          for (final (vote, count) in <(Vote?, int)>[
+            (Vote.yes, t.yes),
+            (Vote.maybe, t.maybe),
+            (Vote.no, t.no),
+            (null, t.unanswered)
+          ])
+            Text('${captions[vote] ?? labels.unanswered} $count',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: colors.onSurfaceVariant))
         ]);
+
     Widget buttons(Tally t) =>
         Wrap(spacing: 8, children: [for (final v in Vote.values) choice(t, v)]);
-    Widget card(Tally t) => Card(
-        key: ValueKey(t.slot.id),
-        color: top.contains(t) ? colors.primaryContainer : colors.surface,
-        child: Padding(
-            padding: theme.padding,
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              title(t),
-              const SizedBox(height: 8),
-              LinearProgressIndicator(
-                  value: t.yes / poll.guests.length,
-                  semanticsLabel: labels.yes),
-              const SizedBox(height: 8),
-              Text(
-                  '${labels.yes} ${t.yes}  ·  ${labels.maybe} ${t.maybe}  ·  ${labels.no} ${t.no}  ·  ${labels.unanswered} ${t.unanswered}'),
-              if (id != null) buttons(t)
-            ])));
+    PollEntry entry(Tally t) => PollEntry._(
+        t,
+        top.contains(t),
+        poll.ballots[id]?[t.slot.id],
+        id == null ? null : (vote) => change(t, vote),
+        id == null ? null : () => buttons(t));
+
+    if (builder != null) {
+      return builder!(
+          context, List<PollEntry>.unmodifiable(poll.tallies.map(entry)));
+    }
+
+    Widget card(Tally t) =>
+        cardBuilder?.call(context, entry(t)) ??
+        Card(
+            key: ValueKey(t.slot.id),
+            color: top.contains(t) ? colors.primaryContainer : colors.surface,
+            child: Padding(
+                padding: theme.padding,
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      title(t),
+                      const SizedBox(height: 12),
+                      ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: LinearProgressIndicator(
+                              value: t.yes / poll.guests.length,
+                              semanticsLabel: labels.yes)),
+                      const SizedBox(height: 5),
+                      counts(t),
+                      if (id != null) ...[const SizedBox(height: 6), buttons(t)]
+                    ])));
     if (layout == PollLayout.table) {
+      final tableTheme = DataTableTheme.of(context);
+      Widget response(Vote? v) {
+        final icon = theme.icons[v];
+        final label = Text(captions[v] ?? labels.unanswered);
+        if (icon == null) return label;
+        return Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, color: theme.colors[v], size: 18),
+          const SizedBox(width: 6),
+          label,
+        ]);
+      }
+
       return SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: DataTable(
-              headingRowHeight: 110,
-              dataRowMinHeight: 56,
-              dataRowMaxHeight: 110,
+              headingRowHeight: tableTheme.headingRowHeight ?? 110,
+              dataRowMinHeight: tableTheme.dataRowMinHeight ??
+                  math.min(56.0, tableTheme.dataRowMaxHeight ?? 56.0),
+              dataRowMaxHeight: tableTheme.dataRowMaxHeight ??
+                  math.max(110.0, tableTheme.dataRowMinHeight ?? 110.0),
               columns: [
                 DataColumn(label: Text(id == null ? '' : labels.clear)),
                 for (final t in poll.tallies)
@@ -206,8 +321,7 @@ class GroupDatePoll extends StatelessWidget {
                           ? SizedBox(
                               width: 230,
                               child: SingleChildScrollView(child: buttons(t)))
-                          : Text(captions[poll.ballots[g.id]?[t.slot.id]] ??
-                              labels.unanswered))
+                          : response(poll.ballots[g.id]?[t.slot.id]))
                   ])
               ]));
     }
